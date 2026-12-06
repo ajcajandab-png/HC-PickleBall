@@ -1742,6 +1742,9 @@ const mat = (c, o = {}) => new THREE.MeshLambertMaterial({ color: c, ...o });
 const box = (w, h, d, m) => new THREE.Mesh(new THREE.BoxGeometry(w, h, d), m);
 const cyl = (rt, rb, h, m, n = 12) => new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, n), m);
 let PUT = scene;
+// things standing at one end of the court; hidden while the camera looks from that end so nothing blocks the players
+const endProps = [];
+const atEnd = (m, z) => { if (m) endProps.push({ m, s: Math.sign(z) }); return m; };
 const put = (m, x, y, z, parent = PUT) => { m.position.set(x, y, z); parent.add(m); return m; };
 const shadowy = (m) => { m.castShadow = true; m.receiveShadow = true; return m; };
 
@@ -1877,10 +1880,11 @@ fenceTex.wrapS = fenceTex.wrapT = THREE.RepeatWrapping;
 const postM = mat(0x5a6170);
 function fence(len, x, z, rotY) {
   const t = fenceTex.clone(); t.needsUpdate = true; t.repeat.set(len / 2.2, 5);
-  const f = put(new THREE.Mesh(new THREE.PlaneGeometry(len, 12), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false })), x, 6, z); f.rotation.y = rotY;
+  const end = rotY === 0 ? z : 0, E = (m) => (end ? atEnd(m, end) : m);
+  const f = E(put(new THREE.Mesh(new THREE.PlaneGeometry(len, 12), new THREE.MeshBasicMaterial({ map: t, transparent: true, side: THREE.DoubleSide, depthWrite: false })), x, 6, z)); f.rotation.y = rotY;
   const n = Math.round(len / 8);
-  for (let i = 0; i <= n; i++) { const o = -len / 2 + (i * len) / n; const px = x + Math.cos(rotY) * o, pz = z - Math.sin(rotY) * o; shadowy(put(cyl(0.12, 0.12, 12, postM, 6), px, 6, pz)); }
-  const rail = put(box(len, 0.15, 0.15, postM), x, 12, z); rail.rotation.y = rotY;
+  for (let i = 0; i <= n; i++) { const o = -len / 2 + (i * len) / n; const px = x + Math.cos(rotY) * o, pz = z - Math.sin(rotY) * o; E(shadowy(put(cyl(0.12, 0.12, 12, postM, 6), px, 6, pz))); }
+  const rail = E(put(box(len, 0.15, 0.15, postM), x, 12, z)); rail.rotation.y = rotY;
 }
 fence(40, 0, -34, 0); fence(40, 0, 34, 0); fence(68, -20, 0, Math.PI / 2); fence(68, 20, 0, Math.PI / 2);
 function banner(text, sub, colA, colB, w, x, z, rotY, y) {
@@ -1899,8 +1903,8 @@ function banner(text, sub, colA, colB, w, x, z, rotY, y) {
 const bannerSets = [];
 let bannerTheme = { name: 'MANILA', chapter: 'CHAPTER 1', boss: 'STREET KING' };
 const makeBanners = () => {
-  bannerSets.forEach((m) => scene.remove(m)); bannerSets.length = 0;
-  const B = (...a) => bannerSets.push(banner(...a));
+  bannerSets.forEach((m) => { scene.remove(m); const i = endProps.findIndex((e) => e.m === m); if (i >= 0) endProps.splice(i, 1); }); bannerSets.length = 0;
+  const B = (...a) => { const m = banner(...a); bannerSets.push(m); if (Math.abs(m.position.z) > 30) atEnd(m, m.position.z); };
   const BT = bannerTheme;
   B('HC-PICKLEBALL', BT.name === 'HC MANDAUE' ? 'MANDAUE OFFICE COURT' : 'PH ARENA', '#c8102e', '#0b1638', 32, 0, -33.9, 0);
   B('MABUHAY!', 'ROAD TO CHAMPION', '#ce1126', '#fcd116', 32, 0, 33.9, Math.PI);
@@ -1985,24 +1989,26 @@ for (let i = 0; i < 14; i++) {
     for (let i = 0; i <= n; i++) {
       const t = i / n, x = x0 + (x1 - x0) * t, z = z0 + (z1 - z0) * t, y = 13.5 - 1.6 * Math.sin(Math.PI * t);
       const m = put(new THREE.Mesh(triGeo, new THREE.MeshLambertMaterial({ color: cols[i % 4], side: THREE.DoubleSide })), x, y, z);
+      if (!along) atEnd(m, z);
       if (along) m.rotation.y = Math.PI / 2;
     }
     const pts = []; for (let i = 0; i <= 20; i++) { const t = i / 20; pts.push(new THREE.Vector3(x0 + (x1 - x0) * t, 13.5 - 1.6 * Math.sin(Math.PI * t), z0 + (z1 - z0) * t)); }
-    scene.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x333333 })));
+    const ln = new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), new THREE.LineBasicMaterial({ color: 0x333333 })); scene.add(ln);
+    if (Math.abs(z1 - z0) < 1) atEnd(ln, z0);
   }
 }
 
 // ---- stadium light towers ----
 const glowTex = canvasTex(64, 64, (g) => { const gr = g.createRadialGradient(32, 32, 0, 32, 32, 32); gr.addColorStop(0, 'rgba(255,250,225,1)'); gr.addColorStop(0.35, 'rgba(255,230,160,.5)'); gr.addColorStop(1, 'rgba(255,220,150,0)'); g.fillStyle = gr; g.fillRect(0, 0, 64, 64); });
 for (const [x, z] of [[-21, -35], [21, -35], [-21, 35], [21, 35]]) {
-  shadowy(put(cyl(0.3, 0.45, 30, mat(0x4a5163), 8), x, 15, z));
-  const head = put(box(5, 2.6, 0.6, mat(0x2a2f3a)), x, 30.5, z); head.lookAt(0, 0, 0);
+  atEnd(shadowy(put(cyl(0.3, 0.45, 30, mat(0x4a5163), 8), x, 15, z)), z);
+  const head = atEnd(put(box(5, 2.6, 0.6, mat(0x2a2f3a)), x, 30.5, z), z); head.lookAt(0, 0, 0);
   for (let i = 0; i < 6; i++) {
     const lx = (i % 3 - 1) * 1.5, ly = (i < 3 ? 0.6 : -0.6);
     const l = new THREE.Mesh(new THREE.CircleGeometry(0.55, 12), new THREE.MeshBasicMaterial({ color: 0xfff6d8 })); l.position.set(lx, ly, 0.31); head.add(l);
   }
   const gl = new THREE.Sprite(new THREE.SpriteMaterial({ map: glowTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending, fog: false }));
-  gl.position.set(x * 0.98, 30.5, z * 0.98); gl.scale.set(12, 12, 1); scene.add(gl);
+  gl.position.set(x * 0.98, 30.5, z * 0.98); gl.scale.set(12, 12, 1); scene.add(gl); atEnd(gl, z);
 }
 
 // ---- jumbotron scoreboard behind the far baseline ----
@@ -2021,10 +2027,10 @@ function drawBoard(n0, s0, n1, s1, call, srv) {
 }
 drawBoard('Player', 0, 'Street King', 0, '', -1);
 {
-  const frame = shadowy(put(box(17, 7.6, 1, mat(0x1d2230)), 0, 20, -38));
-  put(new THREE.Mesh(new THREE.PlaneGeometry(16, 6), new THREE.MeshBasicMaterial({ map: boardTex })), 0, 20, -37.45);
-  for (const x of [-6, 6]) shadowy(put(cyl(0.4, 0.5, 17, mat(0x4a5163), 8), x, 8.5, -38.5));
-  put(box(17.4, 0.6, 1.2, mat(0xfcd116)), 0, 24.1, -38);
+  atEnd(shadowy(put(box(17, 7.6, 1, mat(0x1d2230)), 0, 20, -38)), -1);
+  atEnd(put(new THREE.Mesh(new THREE.PlaneGeometry(16, 6), new THREE.MeshBasicMaterial({ map: boardTex })), 0, 20, -37.45), -1);
+  for (const x of [-6, 6]) atEnd(shadowy(put(cyl(0.4, 0.5, 17, mat(0x4a5163), 8), x, 8.5, -38.5)), -1);
+  atEnd(put(box(17.4, 0.6, 1.2, mat(0xfcd116)), 0, 24.1, -38), -1);
 }
 
 // ---- courtside: benches, umpire chair, ball cart, coolers ----
@@ -2313,6 +2319,8 @@ function setTheme(id) {
 const venue = {
   update(now, dt, cheer) {
     const tt = now / 1000;
+    const cz = camera.position.z, from = Math.abs(cz) > 26 ? Math.sign(cz) : 0;
+    for (const e of endProps) e.m.visible = e.s !== from;
     // crowd
     const d = crowd.dummy;
     crowd.forEach((c, i) => {
