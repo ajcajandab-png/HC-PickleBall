@@ -3661,7 +3661,7 @@ if (window.plAuth) {
     renderAuth(); if (u && $('online').classList.contains('on')) netConnect();
   });
 }
-$('bEmailGo').addEventListener('click', async () => { try { await window.plAuth.signInEmail($('onEmail').value); netSay('Signed in. Create a room or join one.'); } catch (e) { netSay(e && e.code === 'bad-email' ? 'Please type a valid email, like juan@gmail.com.' : 'Could not sign in (' + ((e && e.code) || 'error') + '). Try again.'); } });
+$('bEmailGo').addEventListener('click', async () => { try { await window.plAuth.signInEmail($('onEmail').value); netSay('Signed in. Create a room or join one.'); } catch (e) { netSay(e && e.code === 'bad-email' ? 'Please type a valid email, like juan@gmail.com.' : (e && /admin-restricted|operation-not-allowed/.test(e.code || '')) ? 'Online login is not switched on yet. The game owner needs to enable Anonymous sign-in in Firebase.' : 'Could not sign in (' + ((e && e.code) || 'error') + '). Check your internet and try again.'); } });
 $('onEmail') && $('onEmail').addEventListener('keydown', (e) => { if (e.key === 'Enter') $('bEmailGo').click(); });
 $('bSignIn').addEventListener('click', async () => { try { await window.plAuth.signIn(); } catch (e) { netSay('Sign-in did not finish (' + ((e && e.code) || 'error') + '). Try again.'); } });
 $('bSignOut').addEventListener('click', () => window.plAuth && window.plAuth.signOut());
