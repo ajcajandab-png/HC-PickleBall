@@ -1,0 +1,6 @@
+app/release.jks
+app/build/
+app/src/main/assets/
+.gradle/
+build/
+*.apk

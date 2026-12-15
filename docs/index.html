@@ -28,8 +28,59 @@ h1,h2,.brand{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing
 .btn.alt{background:rgba(255,255,255,.12);color:#fff;box-shadow:0 4px 0 rgba(0,0,0,.35)}
 .btn.red{background:var(--red);color:#fff;box-shadow:0 4px 0 #7d0a1c}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* daily, awards, skins, story, replay */
+#bDaily.dot::after{content:'';position:absolute;top:-4px;right:-4px;width:14px;height:14px;border-radius:50%;background:#ff3b30;border:2px solid #fff}
+.streak{background:rgba(0,0,0,.3);border-radius:14px;padding:10px 12px;display:grid;gap:8px}
+.streak .days{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.sday{background:rgba(255,255,255,.08);border-radius:10px;padding:6px 2px;text-align:center;display:grid}.sday small{font-size:10px;opacity:.8}.sday b{font:400 14px Bungee,sans-serif}
+.sday.got{background:rgba(47,209,124,.35)}.sday.now{outline:2px solid var(--sun);background:rgba(252,209,22,.2)}
+.mission{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;background:rgba(0,0,0,.3);border-radius:12px;padding:8px 12px}
+.mission .mbar{height:8px;border-radius:8px;background:rgba(255,255,255,.15);margin:5px 0;overflow:hidden}.mission .mbar i{display:block;height:100%;background:var(--sun)}
+.mission.done{outline:2px solid var(--sun)}.mission.got{opacity:.6}.mission small{font-size:11px;opacity:.85}
+.achgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:8px}
+.ach{background:rgba(0,0,0,.3);border-radius:12px;padding:8px 10px;display:grid;gap:2px;opacity:.6}.ach.got{opacity:1;outline:2px solid var(--sun)}
+.ach small{font-size:11px}.ach em{font-size:11px;color:var(--sun);font-style:normal}
+.skins{display:flex;flex-wrap:wrap;gap:6px}
+.skinchip{display:flex;align-items:center;gap:6px;padding:5px 9px;border-radius:999px;background:rgba(255,255,255,.08);color:#fff;font-weight:800;font-size:11px;border:2px solid transparent}
+.skinchip i{width:16px;height:16px;border-radius:50%;background:linear-gradient(135deg,var(--a) 50%,var(--b) 50%);border:1px solid rgba(255,255,255,.5)}
+.skinchip[aria-pressed=true]{border-color:var(--sun);background:rgba(252,209,22,.18)}
+#story .storyp{display:grid;grid-template-columns:150px 1fr;gap:14px;align-items:center;max-width:640px;position:relative;cursor:pointer}
+#story.right .storyp{grid-template-columns:1fr 150px}#story.right .storyp img{order:2}
+#story img{width:150px;height:150px;border-radius:16px;background:rgba(0,0,0,.25);object-fit:cover}
+#story b{font:400 18px Bungee,sans-serif;color:var(--sun)}#story p{font-weight:800;font-size:16px;margin:6px 0 4px;line-height:1.35}#story small{opacity:.6}
+#bStorySkip{position:absolute;top:8px;right:8px;padding:4px 10px;font-size:11px}
+#replayTag{position:absolute;left:50%;top:calc(64px + env(safe-area-inset-top));transform:translateX(-50%);z-index:7;background:rgba(206,17,38,.9);color:#fff;border:2px solid #fff;border-radius:999px;padding:6px 16px;font:400 14px Bungee,sans-serif;animation:recblink 1s infinite}
+@keyframes recblink{50%{opacity:.6}}
+#gfxPause .seg,#gfxSel .seg{margin:0}
+
+/* chat, ranks, tournament */
+#bChat{position:absolute;top:max(8px,env(safe-area-inset-top));right:calc(170px + env(safe-area-inset-right));width:44px;height:44px;border-radius:12px;background:var(--glass);font-size:20px;z-index:5}
+#chatPal{position:absolute;top:calc(58px + env(safe-area-inset-top));right:calc(110px + env(safe-area-inset-right));display:grid;grid-template-columns:1fr 1fr;gap:6px;background:rgba(8,14,40,.92);border:2px solid var(--sun);border-radius:14px;padding:8px;z-index:8}
+#chatPal button{background:rgba(255,255,255,.1);color:#fff;border-radius:10px;padding:7px 10px;font-weight:800;font-size:13px;white-space:nowrap}
+.bubble{position:absolute;transform:translate(-50%,-100%);background:#fff;color:#111;font-weight:900;font-size:14px;padding:6px 12px;border-radius:14px;pointer-events:none;z-index:6;box-shadow:0 4px 10px rgba(0,0,0,.35);white-space:nowrap}
+.bubble::after{content:'';position:absolute;left:50%;bottom:-7px;margin-left:-7px;border:7px solid transparent;border-top-color:#fff;border-bottom:0}
+.tier{display:inline-block;padding:2px 8px;border-radius:999px;background:var(--tc);color:#111;font:400 11px Bungee,sans-serif}
+.rrow{display:grid;grid-template-columns:34px 1fr auto 70px 70px;gap:8px;align-items:center;background:rgba(0,0,0,.28);border-radius:10px;padding:6px 10px;font-weight:800;font-size:13px}
+.rrow.me{outline:2px solid var(--sun)}.rrow .pos{font:400 15px Bungee,sans-serif;color:var(--sun)}.rrow small{opacity:.75}
+.tourhead{font-weight:800}.tourhead .code{font:400 16px Bungee,sans-serif;color:var(--sun)}
+.tplayers{display:flex;flex-wrap:wrap;gap:6px}.tplayers span{background:rgba(255,255,255,.1);border-radius:999px;padding:4px 10px;font-weight:800;font-size:12px}
+.bracket{display:flex;gap:14px;overflow-x:auto;padding-bottom:6px}
+.bcol{display:grid;gap:8px;align-content:space-around;min-width:130px}.bcol small{font:400 11px Bungee,sans-serif;opacity:.8}
+.bm{background:rgba(0,0,0,.3);border-radius:10px;overflow:hidden}
+.bp{padding:5px 9px;font-weight:800;font-size:12px;border-bottom:1px solid rgba(255,255,255,.08)}.bp.win{background:rgba(47,209,124,.35)}.bp.lose{opacity:.5}.bp.me{color:var(--sun)}
+.champ{font:400 18px Bungee,sans-serif;color:var(--sun)}
+body.apk .bFull,body.apk #bFullHud,body.apk #bFull2,body.apk #bSignIn{display:none!important}
+#title .tmain{display:flex;gap:10px;flex-wrap:wrap}
+#title .btn.big{font-size:18px;padding:14px 26px}
+#title .tgrid{display:grid;grid-template-columns:repeat(4,minmax(110px,1fr));gap:8px;max-width:640px;width:100%}
+#title .tb{display:flex;align-items:center;gap:6px;background:rgba(11,22,56,.72);border:2px solid rgba(255,255,255,.18);color:#fff;border-radius:12px;padding:8px 10px;font-weight:900;font-size:12.5px;text-align:left;position:relative}
+#title .tb i{font-style:normal;font-size:17px}
+#title .tb.pulse{border-color:var(--sun)}
+#bTut.pulse{animation:tutglow 1.4s infinite}
+@media (max-height:460px){#title .wrap{gap:10px}#title .logo small{display:none}#title h1.l1{font-size:clamp(28px,6.2vw,58px)!important}#title .tag{display:none}#title .btn.big{padding:10px 20px;font-size:16px}}
 </style>
-</head>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0038a8"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
 <canvas id="gl"></canvas>
 
@@ -48,10 +99,19 @@ h1,h2,.brand{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing
 <section id="title" class="screen on" aria-label="Title">
   <div class="wrap">
     <div class="logo"><small>THE ROAD TO PHILIPPINE CHAMPION</small><h1 class="l1" style="font-size:clamp(34px,8.5vw,78px);white-space:nowrap">HC-PICKLEBALL</h1><span class="brand l2">PH ARENA</span></div>
-    <p class="tag">Pick your player, step onto the Manila court and take down the Street King under real pickleball rules.</p>
+    <p class="tag">100-stage Campaign, VS and Online VS with real pickleball rules.</p>
     <div class="wallet" id="wallet"></div>
-    <div class="row"><button class="btn" id="bCamp">▶ Campaign</button><button class="btn alt" id="bTut">🎓 Tutorial</button><button class="btn red" id="bPlay">VS Mode</button><button class="btn alt" id="bGear1">Gear</button><button class="btn alt" id="bHelp1">How to play</button><button class="btn alt" id="bCloud" hidden>☁ Cloud save</button><button class="btn alt bFull" aria-label="Full screen">⛶ Full screen</button></div>
-    <p class="proto">Prototype build · Campaign, VS (1v1 and 2v2) and Online VS · new: HC Mandaue Office Court</p>
+    <div class="tmain"><button class="btn big" id="bCamp">▶ Campaign</button><button class="btn red big" id="bPlay">⚔ VS Mode</button></div>
+    <div class="tgrid">
+      <button class="tb" id="bTut"><i>🎓</i>Tutorial</button>
+      <button class="tb" id="bDaily"><i>📅</i>Daily &amp; Awards</button>
+      <button class="tb" id="bRanks" hidden><i>🏆</i>Rankings</button>
+      <button class="tb" id="bTour" hidden><i>🎯</i>Tournament</button>
+      <button class="tb" id="bGear1"><i>🎒</i>Gear</button>
+      <button class="tb" id="bCloud" hidden><i>☁</i>Cloud save</button>
+      <button class="tb" id="bHelp1"><i>❓</i>How to play</button>
+      <button class="tb bFull" aria-label="Full screen"><i>⛶</i>Full screen</button>
+    </div>
   </div>
 </section>
 
@@ -103,6 +163,7 @@ h1,h2,.brand{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing
       <div class="seg" id="segView"><span>Camera</span></div>
       <div class="campanel" id="camSel" aria-label="Adjust the third-person camera"></div>
       <div class="seg"><span>Sound</span></div><div class="campanel" id="sndSel" aria-label="Sound settings"></div>
+      <div id="gfxSel"></div>
     </div>
     <div class="vs" id="vsLine"></div>
     <div class="row"><button class="btn" id="bStart">Start vs AI ▶</button><button class="btn red" id="bOnline">Online VS 🌐</button><button class="btn alt" id="bGear2">Gear & upgrades</button></div>
@@ -402,6 +463,9 @@ body.swipe-mode #joyZone{z-index:2}
   <div id="pop"></div>
   <div id="msg"></div>
   <div id="tut" hidden aria-live="polite"></div>
+  <button id="replayTag" hidden>⏪ REPLAY · tap to skip</button>
+  <button id="bChat" hidden aria-label="Quick chat">💬</button>
+  <div id="chatPal" hidden></div>
   <div id="swipeZone" aria-label="Swipe to aim, release to hit"></div>
   <div id="aimTag"></div>
   <div id="gauge" aria-live="polite"><div class="grow1"><b class="gtype">DRIVE</b><span class="gpct">0%</span></div><div class="gbar"><i class="gfill"></i><span class="t1"></span><span class="t2"></span></div><div class="grow1"><span class="gspin"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="7" fill="#eaff3a" stroke="#1a1300" stroke-width="1.5"/><path class="arc" d="M8 6 C 2 12, 6 20, 14 21" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path class="arr" d="M14 21 l-5 1 l2 -4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gspinl">No spin</span></div></div>
@@ -438,10 +502,40 @@ body.swipe-mode #joyZone{z-index:2}
 </style>
 <section id="pause" class="screen modal" aria-label="Paused"><div class="panel">
   <h2>Paused</h2>
+  <div id="gfxPause"></div>
   <div class="setgrid"><div><b style="font-size:13px">Sound</b><div class="campanel" id="sndPause"></div></div>
   <div><b style="font-size:13px">TP camera</b><div class="campanel" id="camPause"></div></div></div>
   <div class="row"><button class="btn" id="bResume">Resume</button><button class="btn alt bFull">Full screen</button><button class="btn alt" id="bHelp2">How to play</button><button class="btn alt" id="bMute">Sound: on</button></div>
   <div class="row"><button class="btn alt" id="bRestart">Restart match</button><button class="btn red" id="bQuit">Quit to menu</button></div>
+</div></section>
+
+<section id="daily" class="screen" aria-label="Daily missions and awards"><div class="wrap" style="display:grid;gap:10px">
+  <div class="row" style="justify-content:space-between"><h2>📅 Daily &amp; Awards</h2><button class="btn alt" id="bDailyBack">← Back</button></div>
+  <div class="seg" id="dailyTabs"><button data-tab="daily">Daily missions</button><button data-tab="ach">Awards</button></div>
+  <div id="dailyBody" style="display:grid;gap:8px"></div>
+</div></section>
+
+<section id="ranks" class="screen" aria-label="Rankings"><div class="wrap" style="display:grid;gap:10px">
+  <div class="row" style="justify-content:space-between"><h2>🏆 Rankings</h2><button class="btn alt" id="bRanksBack">← Back</button></div>
+  <div id="rankMe" class="onst"></div>
+  <div class="seg" id="rankTabs"><button data-tab="all">All-time (rating)</button><button data-tab="week">This week (wins)</button></div>
+  <div id="rankList" style="display:grid;gap:4px"></div>
+  <small style="opacity:.75">Win Online VS matches to climb: Bronze → Silver → Gold → Platinum → Legend.</small>
+</div></section>
+
+<section id="tourney" class="screen" aria-label="Office tournament"><div class="wrap" style="display:grid;gap:10px">
+  <div class="row" style="justify-content:space-between"><h2>🎯 Office Tournament</h2><button class="btn alt" id="bTourBack">← Back</button></div>
+  <div class="row" style="flex-wrap:wrap"><label class="onlbl">Name <input id="tourName" maxlength="30" placeholder="HC Office Cup" style="width:170px"></label>
+    <div class="seg" id="tourSize"><span>Players</span><button data-n="4">4</button><button data-n="8" aria-pressed="true">8</button><button data-n="16">16</button></div>
+    <button class="btn" id="tourCreate">Create</button></div>
+  <div class="row"><label class="onlbl">Code <input id="tourCode" maxlength="8" style="width:110px;text-transform:uppercase"></label><button class="btn alt" id="tourJoin">Join</button><button class="btn" id="tourStart" hidden>Start tournament ▶</button></div>
+  <div id="tourBox" style="display:grid;gap:8px"></div>
+  <small style="opacity:.75">Everyone joins with the code. When the host starts, the bracket is drawn. Tap "Play your match" when it is your turn: the match starts by itself once your opponent is in.</small>
+</div></section>
+
+<section id="story" class="screen modal" aria-label="Story"><div class="panel storyp">
+  <img id="storyImg" alt=""><div><b id="storyName"></b><p id="storyText"></p><small>Tap to continue</small></div>
+  <button class="btn alt" id="bStorySkip">Skip</button>
 </div></section>
 
 <section id="cloud" class="screen modal" aria-label="Cloud save"><div class="panel" style="display:grid;gap:10px;max-width:520px">
@@ -588,6 +682,26 @@ body.swipe-mode #joyZone{z-index:2}
     async ready(email) { if (!auth.currentUser) await window.plAuth.signInEmail(email); },
     async put(key, data) { await db.ref('saves/' + key).set({ data: JSON.stringify(data), updated: Date.now() }); },
     async get(key) { const snap = await db.ref('saves/' + key).get(); const v = snap.val(); return v && v.data ? { data: JSON.parse(v.data), updated: v.updated } : null; },
+  };
+  // ranks: one record per player, readable by everyone signed in, writable only by its owner
+  window.plRank = {
+    async me() { const u = auth.currentUser; if (!u) return null; const v = (await db.ref('players/' + u.uid).get()).val(); return v; },
+    async save(rec) { const u = auth.currentUser; if (!u) return; await db.ref('players/' + u.uid).set(rec); },
+    async top() { const v = (await db.ref('players').orderByChild('rating').limitToLast(50).get()).val() || {}; return Object.entries(v).map(([uid, r]) => ({ uid, ...r })).sort((a, b) => (b.rating || 0) - (a.rating || 0)); },
+    async week(wk) { const v = (await db.ref('players').orderByChild('wk').equalTo(wk).limitToLast(300).get()).val() || {}; return Object.entries(v).map(([uid, r]) => ({ uid, ...r })); },
+  };
+  // office tournaments
+  const T = (c) => db.ref('tourneys/' + String(c).replace(/[^a-z0-9]/g, ''));
+  window.plTourney = {
+    async create(code, data) { await T(code).set(data); },
+    async join(code, uid, rec) {
+      const v = (await T(code).get()).val();
+      if (!v || v.status !== 'lobby' || Object.keys(v.players || {}).length >= (v.size || 16)) return false;
+      await T(code).child('players/' + uid).set(rec); return true;
+    },
+    watch(code, cb) { const r = T(code), f = (snap) => cb(snap.val()); r.on('value', f); return () => r.off('value', f); },
+    async update(code, patch) { await T(code).update(patch); },
+    async result(code, key, uid) { await T(code).child('res/' + key).set(uid); },
   };
   auth.getRedirectResult().catch(() => {});
   auth.onAuthStateChanged((u) => { W.user = u; W.listeners.forEach((f) => { try { f(u); } catch (e) {} }); });
@@ -1895,12 +2009,14 @@ const sfx = {
     (S[fx] || sfx.skill)();
   },
 };
-const buzz = (ms) => { try { if (save.vol && save.vol.vib === false) return; navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const buzz = (ms) => { try { if (save.vol && save.vol.vib === false) return; if (window.HCPB) window.HCPB.vibrate(ms); else navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
 
 // referee calls the score (device voice), short calls only
 const REF = { last: '' };
 function refSay(text) {
-  if (save.muted || !save.vol.ref || !window.speechSynthesis || !text || REF.last === text) return;
+  if (save.muted || !save.vol.ref || !text || REF.last === text) return;
+  if (window.HCPB) { REF.last = text; setTimeout(() => { if (REF.last === text) REF.last = ''; }, 1500); try { window.HCPB.speak(text, Math.min(1, save.vol.sfx + 0.1)); } catch (e) {} return; }
+  if (!window.speechSynthesis) return;
   REF.last = text; setTimeout(() => { if (REF.last === text) REF.last = ''; }, 1500);
   try { const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; u.pitch = 0.95; u.volume = Math.min(1, save.vol.sfx + 0.1); u.lang = 'en-US'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
 }
@@ -2761,7 +2877,10 @@ function gearLook(load) {
 }
 
 function makeChar(key, gear) {
-  const L = LOOKS[key], GV = gear || {};
+  let L = LOOKS[key]; const GV = gear || {};
+  // outfit skin: recolor the top, its trim and the shorts
+  const SK = typeof skinOf === 'function' ? skinOf(key) : null;
+  if (SK) { const top = { ...L.top, color: SK.top }; for (const t of ['bolt', 'sleeves', 'collar', 'stripe', 'trim']) if (top[t] != null) top[t] = SK.sec; L = { ...L, top, bottom: { ...L.bottom, color: SK.bottom } }; }
   const g = new THREE.Group(), body = new THREE.Group(); g.add(body);
   const parseAcc = (name) => { const a = L.acc.find((s) => s.split(':')[0] === name); return a ? (a.split(':')[1] ? parseInt(a.split(':')[1], 16) : true) : null; };
   const part = (geo, color, x, y, z, parent = body, ol = 0.06) => {
@@ -3157,10 +3276,11 @@ function startMatch(opts) {
   $('nm0').textContent = teamName(0) + (myTeam() === 0 && opts.online ? ' (you)' : '');
   $('nm1').textContent = teamName(1) + (myTeam() === 1 && opts.online ? ' (you)' : '');
   matchMusic(opts, game); crowdVol(0.3); music.intense(false);
+  $('bChat').hidden = !opts.online; $('chatPal').hidden = true; NET.waiting = null;
   $('hudName') && ($('hudName').textContent = CHARACTERS[game.players[me].key].name);
   showScreen(null); $('hud').classList.add('on');
   buildSkillButtons(); joyHome();
-  paused = false; running = true; landPred = null; trailPts.length = 0;
+  paused = false; running = true; landPred = null; trailPts.length = 0; REC.buf.length = 0; GFX.checked = false; GFX.frames = 0; GFX.time = 0;
   serveMessage();
   updateScore();
 }
@@ -3510,6 +3630,7 @@ function handleEvents() {
     switch (e.type) {
       case 'hit':
         tutEvent(e);
+        if (e.who === me) { if (e.quality === 'perfect') track('perfect'); if (e.skilled || e.skill) track('skillshot'); if (e.shot === 'smash') track('smash'); if (e.shot === 'dink') track('dink'); }
         sfx.paddle(e.shot, e.quality, e.power || 0);
         crowdVol(0.35 + Math.min(0.65, (game.rally.shotCount || 0) / 16));
         if (e.who === me) {
@@ -3533,6 +3654,7 @@ function handleEvents() {
       case 'point': {
         tutEvent(e);
         const iWon = e.winner === myTeam();
+        { const len = game.rally.shotCount || 0; if (iWon && len >= 8) track('longrally'); if (len >= 15) track('rally15'); }
         if (iWon) { sfx.cheer(); crowdJump.t = 1.6; } else { sfx.groan(); sfx.fault(); }
         crowdVol(0.3);
         refSay(/Out of bounds/.test(e.reason) ? 'Out!' : /net/i.test(e.reason) ? 'Net!' : /Kitchen|Foot fault/.test(e.reason) ? 'Kitchen fault!' : /Serve fault/.test(e.reason) ? 'Fault!' : /Two-bounce/.test(e.reason) ? 'Two bounce fault!' : '');
@@ -3550,7 +3672,7 @@ function handleEvents() {
         break;
       }
       case 'serveReady': updateScore(); serveMessage(); setTimeout(() => game && refSay(game.callText().split('-').map((n) => (n === '0' ? 'zero' : n)).join(', ')), 700); break;
-      case 'over': meshes.forEach((m, i) => (m.userData.react = { type: game.players[i].team === e.winner ? 'win' : 'lose', t: 4 })); endMatch(e.winner); break;
+      case 'over': meshes.forEach((m, i) => (m.userData.react = { type: game.players[i].team === e.winner ? 'win' : 'lose', t: 4 })); running = false; setTimeout(() => startReplay(() => endMatch(e.winner)), 900); break;
     }
   }
 }
@@ -3570,6 +3692,13 @@ function endMatch(winner) {
   cs.xp += xp; cs.matches++; if (won) cs.wins++;
   while (cs.level < 30 && cs.xp >= xpNeed(cs.level)) { cs.xp -= xpNeed(cs.level); cs.level++; }
   save.coins += coins; save.matches++; if (won) save.wins++;
+  if (matchOpts.mode !== 'tutorial') {
+    track('match'); if (won) track('win');
+    if (matchOpts.online) { track('online'); if (won) track('onlinewin'); }
+    if ((matchOpts.court || 'manila') === 'mandaue') track('mandaue');
+    if (game.doubles) { track('doubles'); if (won) track('doubleswin'); }
+    if (won && game.score[1 - myTeam()] === 0) track('bagel');
+  }
   const drops = (matchOpts.mode === 'campaign' ? campaignResult(won) : []).concat(matchDrops(won, matchOpts.diff));
   persist(); portraits = null;
   const camp = matchOpts.mode === 'campaign';
@@ -3733,6 +3862,13 @@ const stageDiff = (st, boss) => {
   const perfect = 0.08 + 0.32 * t + 0.04 * b, poor = Math.max(0.1, 0.42 - 0.3 * t - 0.04 * b);
   return { label: 'Stage ' + st, statMul: 0.8 + 0.26 * t + 0.03 * b, react: 0.36 - 0.22 * t - 0.02 * b, quality: { perfect, good: 1 - perfect - poor, poor }, letGo: 0.3 + 0.6 * t, net: 0.2 + 0.65 * t, skill: 0.15 + 0.55 * t + 0.15 * b };
 };
+// a doubles stage (stage 5 of every chapter) puts an AI partner on your side against two opponents
+function campaignOpts(st, info) {
+  const base = { mode: 'campaign', stage: st, char: sel.char, opp: info.opp, court: info.court, diffObj: info.diffObj, diff: info.tier, len: info.target, controls: sel.controls || 'swipe' };
+  if (!info.doubles) return base;
+  const partner = sel.partner && sel.partner !== sel.char && sel.partner !== info.opp ? sel.partner : PLAYABLE.find((k) => k !== sel.char && k !== info.opp && k !== info.opp2);
+  return { ...base, format: '2v2', keys: [sel.char, partner, info.opp, info.opp2], ctrls: ['human', 'ai', 'ai', 'ai'], bonuses: [bonusOf(sel.char).stats, bonusOf(partner) ? bonusOf(partner).stats : {}, {}, {}], me: 0, gearFor: [0, 1] };
+}
 function stageInfo(st, char) {
   const c = Math.ceil(st / 10), k = st - (c - 1) * 10, boss = k === 10;
   let opp;
@@ -3740,7 +3876,8 @@ function stageInfo(st, char) {
   else if (k >= 7 && c > 1) opp = CHAPTER_BOSS[(st * 3) % (c - 1)];            // earlier bosses return as rematches
   else { const pool = REGULARS.filter((x) => x !== char); opp = pool[(st * 5 + c * 3) % pool.length]; }
   if (opp === char) opp = boss ? (c > 1 ? CHAPTER_BOSS[c - 2] : 'nanay') : REGULARS.find((x) => x !== char);  // playing as this boss: face another boss instead
-  return { st, chapter: c, k, boss, court: COURTS[c - 1], opp, target: k <= 3 ? 5 : k <= 6 ? 7 : 11, diffObj: stageDiff(st, boss), tier: st <= 30 ? 'beginner' : st <= 70 ? 'intermediate' : 'advanced' };
+  const doubles = k === 5, opp2 = doubles ? REGULARS.filter((x) => x !== char && x !== opp)[(st * 7) % 12] : null;
+  return { st, chapter: c, k, boss, doubles, opp2, court: COURTS[c - 1], opp, target: k <= 3 ? 5 : k <= 6 ? 7 : 11, diffObj: stageDiff(st, boss), tier: st <= 30 ? 'beginner' : st <= 70 ? 'intermediate' : 'advanced' };
 }
 let campChapter = 1;
 function renderCampaign() {
@@ -3776,14 +3913,23 @@ function openStage(st) {
   const reward = Math.round((40 + st * 2) * (info.boss ? 2 : 1));
   pnl.innerHTML = `<div class="row" style="justify-content:space-between"><b style="font:400 20px Bungee,sans-serif">Stage ${st}${info.boss ? ' · BOSS' : ''}</b><button class="btn alt" id="bStClose" aria-label="Close">✕</button></div>
     <div class="vs"><div><img alt="" src="${portraits[sel.char] || ''}"><b></b></div><div class="vsx">VS</div><div><img alt="" src="${portraits[info.opp] || ''}"><b></b></div></div>
-    <div class="facts"><span>${COURT_NAME[info.court]} court</span><span>First to ${info.target}, win by 2</span><span>AI level ${st}</span><span>Win: ~${reward} coins + materials</span>${info.boss ? '<span>Boss reward: gear drop</span>' : ''}${st === 100 ? '<span>Unlocks Jessie + Champion Paddle</span>' : ''}</div>
+    <div class="facts"><span>${COURT_NAME[info.court]} court</span><span>First to ${info.target}, win by 2</span><span>AI level ${st}</span><span>Win: ~${reward} coins + materials</span>${info.boss ? '<span>Boss reward: gear drop</span>' : ''}${info.doubles ? '<span>2 vs 2 doubles vs ' + CHARACTERS[info.opp].name + ' &amp; ' + CHARACTERS[info.opp2].name + '</span>' : ''}${st === 100 ? '<span>Unlocks Jessie + Champion Paddle</span>' : ''}</div>
     <div><small style="font-weight:900">Your player</small><div class="mini" id="stMini"></div></div>
+    ${info.doubles ? '<div><small style="font-weight:900">Your partner (2 vs 2 stage)</small><div class="mini" id="stPartner"></div></div>' : ''}
     <div class="row"><button class="btn" id="bStPlay">Play stage ${st} ▶</button><button class="btn alt" id="bStGear">Gear</button></div>`;
   const [bL, bR] = pnl.querySelectorAll('.vs b'); bL.textContent = me0.name; bR.textContent = o.name;
   for (const k of PLAYABLE) { const b = document.createElement('button'); b.style.setProperty('--cc', hex(CHARACTERS[k].colors.shirt)); b.setAttribute('aria-pressed', k === sel.char); b.setAttribute('aria-label', CHARACTERS[k].name); b.innerHTML = `<img alt="" src="${portraits[k] || ''}">`; b.onclick = () => { sel.char = k; save.last = { ...save.last, char: k }; persist(); openStage(st); }; $('stMini').appendChild(b); }
+  if (info.doubles) {
+    if (!sel.partner || sel.partner === sel.char || sel.partner === info.opp || sel.partner === info.opp2) sel.partner = PLAYABLE.find((k) => k !== sel.char && k !== info.opp && k !== info.opp2);
+    for (const k of PLAYABLE) { if (k === sel.char || k === info.opp || k === info.opp2) continue; const b = document.createElement('button'); b.style.setProperty('--cc', hex(CHARACTERS[k].colors.shirt)); b.setAttribute('aria-pressed', k === sel.partner); b.setAttribute('aria-label', 'Partner ' + CHARACTERS[k].name); b.innerHTML = `<img alt="" src="${portraits[k] || ''}">`; b.onclick = () => { sel.partner = k; save.last = { ...save.last, partner: k }; persist(); openStage(st); }; $('stPartner').appendChild(b); }
+  }
   $('bStClose').onclick = () => $('stageSheet').classList.remove('on');
   $('bStGear').onclick = () => { $('stageSheet').classList.remove('on'); openGear('campaign', sel.char); };
-  $('bStPlay').onclick = () => { $('stageSheet').classList.remove('on'); goLandscape(); startMatch({ mode: 'campaign', stage: st, char: sel.char, opp: info.opp, court: info.court, diffObj: info.diffObj, diff: info.tier, len: info.target, controls: sel.controls || 'swipe' }); };
+  $('bStPlay').onclick = () => {
+    $('stageSheet').classList.remove('on');
+    const go = () => { goLandscape(); startMatch(campaignOpts(st, info)); };
+    if (info.boss && STORY[info.opp]) playStory(STORY[info.opp], sel.char, info.opp, go); else go();
+  };
   $('stageSheet').classList.add('on');
 }
 $('stageSheet').addEventListener('click', (e) => { if (e.target.id === 'stageSheet') $('stageSheet').classList.remove('on'); });
@@ -3796,7 +3942,10 @@ function campaignResult(won) {
   const firstClear = st > save.campaign.cleared;
   const margin = game.score[myTeam()] - game.score[1 - myTeam()];
   const stars = game.score[1 - myTeam()] <= info.target / 3 ? 3 : margin >= 3 ? 2 : 1;
-  save.campaign.stars[st] = Math.max(save.campaign.stars[st] || 0, stars);
+  const oldStars = save.campaign.stars[st] || 0;
+  save.campaign.stars[st] = Math.max(oldStars, stars);
+  if (stars > oldStars) track('star', stars - oldStars);
+  if ((st === 90 || st === 100) && st > save.campaign.cleared) setTimeout(() => playStory(ENDINGS[st], matchOpts.char, info.opp), 1700);
   out.push('★'.repeat(stars) + '☆'.repeat(3 - stars) + ` Stage ${st} cleared`);
   if (firstClear) {
     save.campaign.cleared = st;
@@ -3853,7 +4002,7 @@ function startTutorial() {
   tutShow();
 }
 $('bTut').addEventListener('click', startTutorial);
-if (!save.tutDone) { $('bTut').classList.add('pulse'); $('bTut').textContent = '🎓 Tutorial (new!)'; }
+if (!save.tutDone) { $('bTut').classList.add('pulse'); $('bTut').innerHTML = '<i>🎓</i>Tutorial (new!)'; }
 
 
 // ================= CLOUD SAVE (web version) =================
@@ -3897,6 +4046,258 @@ $('bCloudBack').addEventListener('click', () => { renderWallet(); showScreen('ti
 $('bCloud').addEventListener('click', openCloud);
 if (window.plCloud) $('bCloud').hidden = false;
 
+// ================= GRAPHICS QUALITY =================
+// low: no shadows, 1/3 crowd, fewer particles, sharp-but-light resolution. auto: starts at medium, steps down if the frame rate drops.
+if (!save.gfx) save.gfx = 'auto';
+const GFX = { level: null, frames: 0, time: 0, checked: false };
+window.FXQ = 1;
+function applyGfx(level) {
+  if (level === GFX.level) return;
+  GFX.level = level;
+  const dpr = window.devicePixelRatio || 1;
+  renderer.setPixelRatio({ low: Math.min(1, dpr), med: Math.min(1.5, dpr), high: Math.min(2, dpr) }[level]);
+  const shadows = level !== 'low';
+  if (renderer.shadowMap.enabled !== shadows) { renderer.shadowMap.enabled = shadows; scene.traverse((o) => { if (o.material) [].concat(o.material).forEach((m) => (m.needsUpdate = true)); }); }
+  if (crowd.bodies) { const full = crowd.full || (crowd.full = crowd.bodies.count); const n = level === 'low' ? Math.floor(full / 3) : level === 'med' ? Math.floor(full * 0.7) : full; crowd.bodies.count = crowd.heads.count = crowd.hairs.count = crowd.arms.count = n; }
+  window.FXQ = { low: 0.35, med: 0.7, high: 1 }[level];
+  resize();
+}
+applyGfx(save.gfx === 'auto' ? ((navigator.hardwareConcurrency || 4) >= 8 && (window.devicePixelRatio || 1) <= 2.5 ? 'high' : 'med') : save.gfx);
+// auto mode: watch the first seconds of each match and step down if the phone struggles
+function gfxWatch(dt) {
+  if (save.gfx !== 'auto' || !running || GFX.checked) return;
+  GFX.frames++; GFX.time += dt;
+  if (GFX.time > 4) {
+    const fps = GFX.frames / GFX.time; GFX.frames = 0; GFX.time = 0;
+    if (fps < 40 && GFX.level !== 'low') { applyGfx(GFX.level === 'high' ? 'med' : 'low'); showToast(`Graphics lowered to ${GFX.level === 'low' ? 'Low' : 'Medium'} for smoother play`); }
+    else GFX.checked = true;
+  }
+}
+function gfxPanel(el) {
+  el.innerHTML = '';
+  const row = document.createElement('div'); row.className = 'seg'; row.innerHTML = '<span>Graphics</span>';
+  for (const [v, t] of [['auto', 'Auto'], ['low', 'Low (fast)'], ['med', 'Medium'], ['high', 'High']]) {
+    const b = document.createElement('button'); b.textContent = t; b.setAttribute('aria-pressed', save.gfx === v);
+    b.onclick = () => { save.gfx = v; persist(); GFX.checked = false; applyGfx(v === 'auto' ? 'med' : v); gfxPanel(el); };
+    row.appendChild(b);
+  }
+  el.appendChild(row);
+}
+
+// ================= DAILY MISSIONS, LOGIN STREAK =================
+const MISSIONS = {
+  win3: { t: 'Win 3 matches', goal: 3, ev: 'win', coins: 150 },
+  perfect10: { t: 'Hit 10 PERFECT shots', goal: 10, ev: 'perfect', coins: 100 },
+  skill5: { t: 'Hit 5 skill shots', goal: 5, ev: 'skillshot', coins: 120, mat: ['crystals', 1] },
+  rally8: { t: 'Win a rally of 8 or more shots', goal: 1, ev: 'longrally', coins: 100 },
+  play5: { t: 'Play 5 matches', goal: 5, ev: 'match', coins: 120 },
+  smash5: { t: 'Hit 5 smashes', goal: 5, ev: 'smash', coins: 100 },
+  stars3: { t: 'Earn 3 Campaign stars', goal: 3, ev: 'star', coins: 150, mat: ['grip', 2] },
+  online1: { t: 'Play 1 Online VS match', goal: 1, ev: 'online', coins: 150 },
+  dink10: { t: 'Hit 10 dinks', goal: 10, ev: 'dink', coins: 80 },
+  mandaue: { t: 'Play on the HC Mandaue Office court', goal: 1, ev: 'mandaue', coins: 100 },
+  doubles1: { t: 'Play a 2 vs 2 match', goal: 1, ev: 'doubles', coins: 120 },
+};
+const STREAK = [50, 80, 100, 150, 200, 250, 500];
+const dayKey = (d = new Date()) => `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+function dailyRoll() {
+  const today = dayKey();
+  if (!save.daily || save.daily.day !== today) {
+    let h = 0; for (const c of today) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+    const ids = Object.keys(MISSIONS), pickN = [];
+    while (pickN.length < 3) { h = (h * 1103515245 + 12345) >>> 0; const id = ids[h % ids.length]; if (!pickN.includes(id)) pickN.push(id); }
+    save.daily = { day: today, ids: pickN, prog: {}, claimed: {} };
+  }
+  if (!save.streak) save.streak = { last: '', count: 0, claimed: '' };
+  if (save.streak.last !== today) {
+    const y = new Date(); y.setDate(y.getDate() - 1);
+    save.streak.count = save.streak.last === dayKey(y) ? save.streak.count + 1 : 1;
+    save.streak.last = today;
+    persist();
+  }
+}
+dailyRoll();
+if (!save.stats) save.stats = {};
+// count an event for missions and achievements
+function track(ev, n = 1) {
+  dailyRoll();
+  save.stats[ev] = (save.stats[ev] || 0) + n;
+  for (const id of save.daily.ids) { const m = MISSIONS[id]; if (m.ev === ev && !save.daily.claimed[id]) { const was = save.daily.prog[id] || 0; save.daily.prog[id] = Math.min(m.goal, was + n); if (was < m.goal && save.daily.prog[id] >= m.goal) showToast(`📅 Mission complete: ${m.t}! Claim it in Daily.`); } }
+  checkAch();
+}
+const dailyReady = () => { dailyRoll(); return save.daily.ids.some((id) => (save.daily.prog[id] || 0) >= MISSIONS[id].goal && !save.daily.claimed[id]) || save.streak.claimed !== save.streak.last; };
+
+// ================= ACHIEVEMENTS & SKINS =================
+const ACH = {
+  first_win: { t: 'First Victory', d: 'Win a match', ok: () => (save.stats.win || 0) >= 1, coins: 100 },
+  wins10: { t: 'Ten Wins', d: 'Win 10 matches', ok: () => (save.stats.win || 0) >= 10, coins: 200, skin: 'gold' },
+  wins50: { t: 'Fifty Wins', d: 'Win 50 matches', ok: () => (save.stats.win || 0) >= 50, coins: 500 },
+  perfect100: { t: 'Sharpshooter', d: 'Hit 100 PERFECT shots', ok: () => (save.stats.perfect || 0) >= 100, coins: 200 },
+  rally15: { t: 'Marathon Rally', d: 'Play a rally of 15 shots', ok: () => (save.stats.rally15 || 0) >= 1, coins: 150 },
+  bagel: { t: 'Bagel!', d: 'Win a match without losing a point', ok: () => (save.stats.bagel || 0) >= 1, coins: 250 },
+  skill50: { t: 'Skill Master', d: 'Hit 50 skill shots', ok: () => (save.stats.skillshot || 0) >= 50, coins: 200 },
+  stars30: { t: 'Star Collector', d: 'Earn 30 Campaign stars', ok: () => starsTotal() >= 30, coins: 300, skin: 'sakura' },
+  nanay: { t: 'Nanay Approved', d: 'Beat Nanay at Stage 90', ok: () => (save.campaign && save.campaign.cleared >= 90), coins: 500 },
+  legend: { t: 'Legend', d: 'Beat Jessie at Stage 100', ok: () => !!save.jessie, coins: 1000 },
+  online1: { t: 'Online Debut', d: 'Play an Online VS match', ok: () => (save.stats.online || 0) >= 1, coins: 150 },
+  onlinewin5: { t: 'Online Contender', d: 'Win 5 Online VS matches', ok: () => (save.stats.onlinewin || 0) >= 5, coins: 300 },
+  team: { t: 'Team Player', d: 'Win a 2 vs 2 match', ok: () => (save.stats.doubleswin || 0) >= 1, coins: 150 },
+  streak7: { t: 'Loyal Player', d: 'Log in 7 days in a row', ok: () => save.streak && save.streak.count >= 7, coins: 300, skin: 'fiesta' },
+  office: { t: 'Office Champ', d: 'Play 5 matches on HC Mandaue Office court', ok: () => (save.stats.mandaue || 0) >= 5, coins: 200, skin: 'office' },
+  champ: { t: 'Tournament Champion', d: 'Win an office tournament', ok: () => (save.stats.tourneywin || 0) >= 1, coins: 500 },
+};
+const starsTotal = () => Object.values((save.campaign && save.campaign.stars) || {}).reduce((a, b) => a + b, 0);
+const SKINS = {
+  classic: { t: 'Classic', need: '' },
+  gold: { t: 'Champion Gold', top: 0xffd23f, sec: 0x1b1b1f, bottom: 0x1b1b1f, need: 'Ten Wins award' },
+  night: { t: 'Night Neon', top: 0x12162b, sec: 0x39ff14, bottom: 0x12162b, need: '500 coins', price: 500 },
+  fiesta: { t: 'Fiesta PH', top: 0x0038a8, sec: 0xfcd116, bottom: 0xce1126, need: 'Loyal Player award' },
+  office: { t: 'HC Office', top: 0xffffff, sec: 0xc8102e, bottom: 0x1b1b1f, need: 'Office Champ award' },
+  sakura: { t: 'Sakura', top: 0xffb7c5, sec: 0xffffff, bottom: 0x6d4c6f, need: 'Star Collector award' },
+};
+if (!save.ach) save.ach = {};
+if (!save.skinsOwned) save.skinsOwned = { classic: true };
+if (!save.skin) save.skin = {};
+function checkAch() {
+  for (const [id, a] of Object.entries(ACH)) {
+    if (save.ach[id] || !a.ok()) continue;
+    save.ach[id] = Date.now(); save.coins += a.coins;
+    if (a.skin) save.skinsOwned[a.skin] = true;
+    showToast(`🏅 Award unlocked: ${a.t}! +${a.coins} coins${a.skin ? ' + ' + SKINS[a.skin].t + ' outfit' : ''}`);
+    sfx.win();
+  }
+  persist();
+}
+// outfit colors for a character (used when building the 3D model)
+function skinOf(key) { const id = save.skin && save.skin[key]; return id && id !== 'classic' && save.skinsOwned[id] ? SKINS[id] : null; }
+function skinPicker(el, key) {
+  el.innerHTML = '';
+  for (const [id, s] of Object.entries(SKINS)) {
+    const own = !!save.skinsOwned[id], b = document.createElement('button');
+    b.className = 'skinchip'; b.setAttribute('aria-pressed', (save.skin[key] || 'classic') === id);
+    b.style.setProperty('--a', s.top ? '#' + s.top.toString(16).padStart(6, '0') : 'var(--cc)'); b.style.setProperty('--b', s.sec ? '#' + s.sec.toString(16).padStart(6, '0') : '#fff');
+    b.innerHTML = `<i></i><span></span>`; b.querySelector('span').textContent = own ? s.t : `🔒 ${s.t}`;
+    b.title = own ? s.t : 'Unlock: ' + s.need;
+    b.onclick = () => {
+      if (!own && s.price) { if (save.coins < s.price) { showToast(`Need ${s.price} coins for ${s.t}`); return; } if (!confirm(`Buy the ${s.t} outfit for ${s.price} coins? It works for every character.`)) return; save.coins -= s.price; save.skinsOwned[id] = true; }
+      else if (!own) { showToast(`🔒 ${s.t}: unlock with the ${s.need}`); return; }
+      save.skin[key] = id; persist(); portraits = null; sfx.click(); skinPicker(el, key);
+      if (typeof onSkinChange === 'function') onSkinChange(key);
+    };
+    el.appendChild(b);
+  }
+}
+// daily + awards screen
+function openDaily(tab = 'daily') {
+  dailyRoll(); checkAch();
+  const box = $('dailyBody'); box.innerHTML = '';
+  document.querySelectorAll('#dailyTabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  if (tab === 'daily') {
+    const st = document.createElement('div'); st.className = 'streak';
+    const day = ((save.streak.count - 1) % 7) + 1, claimed = save.streak.claimed === save.streak.last;
+    st.innerHTML = `<b>Login streak: ${save.streak.count} day${save.streak.count > 1 ? 's' : ''} 🔥</b><div class="days"></div>`;
+    STREAK.forEach((c, i) => { const d = document.createElement('div'); d.className = 'sday' + (i + 1 < day || (i + 1 === day && claimed) ? ' got' : i + 1 === day ? ' now' : ''); d.innerHTML = `<small>Day ${i + 1}</small><b>${c}</b>`; st.querySelector('.days').appendChild(d); });
+    const cb = document.createElement('button'); cb.className = 'btn'; cb.textContent = claimed ? 'Come back tomorrow' : `Claim day ${day}: +${STREAK[day - 1]} coins`; cb.disabled = claimed;
+    cb.onclick = () => { save.coins += STREAK[day - 1]; if (day === 7) { save.gear.mats.core = (save.gear.mats.core || 0) + 1; } save.streak.claimed = save.streak.last; persist(); sfx.win(); showToast(`+${STREAK[day - 1]} coins${day === 7 ? ' + 1 Champion Core' : ''}`); openDaily('daily'); renderWallet(); };
+    st.appendChild(cb); box.appendChild(st);
+    for (const id of save.daily.ids) {
+      const m = MISSIONS[id], p = save.daily.prog[id] || 0, done = p >= m.goal, got = save.daily.claimed[id];
+      const r = document.createElement('div'); r.className = 'mission' + (got ? ' got' : done ? ' done' : '');
+      r.innerHTML = `<div><b></b><div class="mbar"><i style="width:${(100 * p) / m.goal}%"></i></div><small>${p} / ${m.goal} · reward ${m.coins} coins${m.mat ? ' + ' + m.mat[1] + ' ' + MAT_NAME[m.mat[0]] : ''}</small></div>`;
+      r.querySelector('b').textContent = m.t;
+      const b = document.createElement('button'); b.className = 'btn'; b.textContent = got ? 'Claimed ✓' : done ? 'Claim' : 'In progress'; b.disabled = got || !done;
+      b.onclick = () => { save.coins += m.coins; if (m.mat) save.gear.mats[m.mat[0]] = (save.gear.mats[m.mat[0]] || 0) + m.mat[1]; save.daily.claimed[id] = true; persist(); sfx.win(); openDaily('daily'); renderWallet(); };
+      r.appendChild(b); box.appendChild(r);
+    }
+    const n = document.createElement('small'); n.style.opacity = '.75'; n.textContent = 'New missions every day at midnight.'; box.appendChild(n);
+  } else {
+    const grid = document.createElement('div'); grid.className = 'achgrid';
+    for (const [id, a] of Object.entries(ACH)) {
+      const got = !!save.ach[id], d = document.createElement('div'); d.className = 'ach' + (got ? ' got' : '');
+      d.innerHTML = `<b>${got ? '🏅' : '🔒'} </b><span></span><small></small><em>+${a.coins} coins${a.skin ? ' · ' + SKINS[a.skin].t + ' outfit' : ''}</em>`;
+      d.querySelector('b').append(a.t); d.querySelector('small').textContent = a.d; grid.appendChild(d);
+    }
+    box.appendChild(grid);
+  }
+  showScreen('daily');
+}
+document.querySelectorAll('#dailyTabs button').forEach((b) => b.addEventListener('click', () => openDaily(b.dataset.tab)));
+$('bDaily').addEventListener('click', () => openDaily('daily'));
+$('bDailyBack').addEventListener('click', () => { renderWallet(); showScreen('title'); refreshBadges(); });
+function refreshBadges() { $('bDaily').classList.toggle('dot', dailyReady()); }
+refreshBadges();
+
+// ================= CAMPAIGN STORY =================
+const STORY = {
+  streetking: [['opp', 'New face on my court? This is Manila, rookie. The street rules here.'], ['me', 'Then I will learn the rules... and beat them.'], ['opp', 'Ha! Show me, kid. Winner takes the crown.']],
+  wavemaster: [['opp', 'Cebu waves move fast. Can your feet keep up?'], ['me', 'I came all the way from Manila for this.'], ['opp', 'Then ride the wave, or get washed away!']],
+  icequeen: [['opp', 'Baguio is cold, and so is my game. No mistakes allowed.'], ['me', 'I will melt that ice one rally at a time.'], ['opp', 'Brave words. Let us see your touch.']],
+  grandmaster: [['opp', 'Every shot is a move on the board. I already see checkmate.'], ['me', 'Then I will play a move you never saw coming.'], ['opp', 'Your turn, challenger.']],
+  spindoctor: [['opp', 'Iloilo spin clinic is open! Today\'s diagnosis: you lose.'], ['me', 'Doc, I am feeling healthy today.'], ['opp', 'Not after my topspin, you won\'t!']],
+  beachbeast: [['opp', 'ROAR! Boracay sand is MY court!'], ['me', 'Big and loud. Let us see if you are fast too.'], ['opp', 'Come here and find out!']],
+  stormcommander: [['opp', 'The storm in Leyte bends for no one. Neither do I.'], ['me', 'Storms pass. I stay.'], ['opp', 'Then stand your ground, if you can.']],
+  thunderchief: [['opp', 'Davao thunder! You will hear my Erne before you see it.'], ['me', 'Loud thunder, but can it land?'], ['opp', 'Every time. Ready your paddle!']],
+  nanay: [['opp', 'Anak, you came far. Did you eat first?'], ['me', 'Nanay?! You are the boss of Palawan?'], ['opp', 'Who do you think taught Jessie to play? Show me what you learned.']],
+  jessie: [['opp', 'So you made it to the Finals. Ninety-nine courts, ninety-nine wins.'], ['me', 'One more. You are the last one, Jessie.'], ['opp', 'Then give me everything. Champions are made tonight.']],
+};
+const ENDINGS = {
+  90: [['opp', 'Hay naku, you really beat me! I am proud of you, anak.'], ['me', 'Thank you, Nanay. Now for the Finals.'], ['opp', 'Go. And tell Jessie that Nanay sent you.']],
+  100: [['opp', 'Incredible. You beat me fair and square.'], ['me', 'It was the best match of my life.'], ['opp', 'Welcome to the Hall of Legends. From now on, we play together. Choose me any time!']],
+};
+function playStory(lines, meKey, oppKey, done) {
+  const box = $('story'); let i = 0;
+  const show = () => {
+    if (i >= lines.length) { box.classList.remove('on'); done && done(); return; }
+    const [who, txt] = lines[i], k = who === 'me' ? meKey : oppKey;
+    box.className = 'screen modal on ' + (who === 'me' ? 'left' : 'right');
+    $('storyImg').src = (portraits && portraits[k]) || '';
+    $('storyName').textContent = CHARACTERS[k].name; $('storyText').textContent = txt;
+    sfx.click(); i++;
+  };
+  box.onclick = show; $('bStorySkip').onclick = (e) => { e.stopPropagation(); i = lines.length; show(); };
+  if (!portraits) refreshPortraits(); const need = [meKey, oppKey].filter((k) => !portraits[k]); if (need.length) Object.assign(portraits, makePortraits(need, 160));
+  show();
+}
+
+// ================= WINNING-POINT REPLAY =================
+const REC = { buf: [], since: 0 };
+function recFrame() {
+  if (!game) return;
+  const g = game;
+  REC.buf.push({ t: g.time, p: g.players.map((q) => [q.x, q.z, q.vx, q.vz, q.swing, q.leap || 0]), b: [g.ball.x, g.ball.y, g.ball.z], st: g.state });
+  if (REC.buf.length > 600) REC.buf.splice(0, REC.buf.length - 600);
+}
+let REPLAY = null;
+function startReplay(done) {
+  const frames = REC.buf.slice(-260);   // the last few seconds of the match point
+  if (frames.length < 30) return done();
+  REPLAY = { frames, i: 0, done, speed: 0.5 };
+  $('replayTag').hidden = false; buzz(30);
+  const skip = () => endReplay(); $('replayTag').onclick = skip;
+}
+function stepReplay(dt) {
+  if (!REPLAY) return;
+  REPLAY.i += dt * 60 * REPLAY.speed;
+  const f = REPLAY.frames[Math.min(REPLAY.frames.length - 1, Math.floor(REPLAY.i))];
+  f.p.forEach((a, k) => { const q = game.players[k]; if (!q) return; q.x = a[0]; q.z = a[1]; q.vx = a[2]; q.vz = a[3]; q.swing = a[4]; q.leap = a[5]; });
+  Object.assign(game.ball, { x: f.b[0], y: f.b[1], z: f.b[2] }); game.state = 'rally';
+  if (REPLAY.i >= REPLAY.frames.length - 1) endReplay();
+}
+function endReplay() { if (!REPLAY) return; const d = REPLAY.done; REPLAY = null; $('replayTag').hidden = true; game.state = 'over'; d(); }
+
+// ================= ANDROID APP (APK) =================
+if (window.HCPB) {
+  document.body.classList.add('apk');
+  // the app is already full screen; back button: pause the match, or go back one screen
+  window.hcBack = () => {
+    if (running) { togglePause(); return 1; }
+    const open = [...document.querySelectorAll('.screen.on')].map((x) => x.id);
+    if (open.includes('csheet')) { $('csheet').classList.remove('on'); return 1; }
+    if (open.length && !open.includes('title')) { renderWallet(); showScreen('title'); return 1; }
+    return 0;
+  };
+}
+
 // ================= MENUS =================
 function showScreen(id) {
   for (const s of document.querySelectorAll('.screen')) s.classList.toggle('on', s.id === id);
@@ -3924,12 +4325,14 @@ function openCharSheet(k) {
   panel.innerHTML = `<button class="x" aria-label="Close">✕</button>
     <div class="hero"><img alt="" src="${renderFullBody(k, gearLook(loadOf(k)), 300)}"><div style="font-size:12px;opacity:.8">Lv ${cs.level} · ${cs.wins} wins</div></div>
     <div><div class="nm"></div><div class="rl"></div><div class="stylenote"></div><div class="st">${stats}</div><div class="shh">Shot ratings</div><div class="shots">${shots}</div><div class="sks">${sks}</div>
+      <div class="shh">Outfit</div><div class="skins" id="skinRow"></div>
       <div class="row" style="margin-top:12px"><button class="btn" id="bChoose">Choose ${c.name}</button><button class="btn alt" id="bSheetGear">Gear</button></div></div>`;
   panel.querySelector('.nm').textContent = c.name; panel.querySelector('.rl').textContent = `${c.style} · ${c.role}`; panel.querySelector('.stylenote').textContent = STYLE[c.style];
   panel.querySelectorAll('.sk2').forEach((el, i) => { const sk = c.skills[['s1', 's2', 's3'][i]]; el.querySelector('b').textContent = sk.name; el.querySelector('span').textContent = sk.desc; });
   const close = () => $('csheet').classList.remove('on');
   panel.querySelector('.x').onclick = close;
   $('bChoose').onclick = () => { sel.char = k; close(); renderSelect(); sfx.skill(); };
+  skinPicker($('skinRow'), k); window.onSkinChange = (kk) => openCharSheet(kk);
   $('bSheetGear').onclick = () => { close(); openGear('select', k); };
   $('csheet').classList.add('on');
   $('bChoose').focus();
@@ -3974,7 +4377,7 @@ function renderSelect() {
   $('vsLine').textContent = sel.format === '2v2'
     ? `${CHARACTERS[sel.char].name} & ${CHARACTERS[sel.partner].name} vs ${CHARACTERS[sel.opp].name} & a random partner · ${COURT_NAME[sel.court] || 'Manila'} court · ${DIFFICULTY[sel.diff].label}`
     : `${CHARACTERS[sel.char].name} vs ${CHARACTERS[sel.opp].name} · ${COURT_NAME[sel.court] || 'Manila'} court · ${DIFFICULTY[sel.diff].label}`;
-  camPanel($('camSel')); soundPanel($('sndSel'));
+  camPanel($('camSel')); soundPanel($('sndSel')); gfxPanel($('gfxSel'));
 }
 const goLandscape = () => {
   if (!matchMedia('(pointer:coarse)').matches) return;
@@ -4029,7 +4432,7 @@ $('bHelp2').addEventListener('click', () => { helpReturn = 'pause'; showScreen('
 $('bHelpClose').addEventListener('click', () => showScreen(helpReturn));
 function togglePause() {
   if (!running) return;
-  camPanel($('camPause')); soundPanel($('sndPause'));
+  camPanel($('camPause')); soundPanel($('sndPause')); gfxPanel($('gfxPause'));
   if (matchOpts && matchOpts.online) { const on = !$('pause').classList.contains('on'); showScreen(on ? 'pause' : null); $('bRestart').hidden = true; return; }   // online: the match keeps going
   $('bRestart').hidden = false;
   paused = !paused;
@@ -4042,7 +4445,7 @@ const toMenu = () => { if (TUT.on) tutEnd(); if (matchOpts && matchOpts.online) 
 $('bQuit').addEventListener('click', toMenu);
 $('bMenu').addEventListener('click', toMenu);
 $('bAgain').addEventListener('click', () => { if (matchOpts && matchOpts.online) { if (NET.role === 'host') netStart(); return; } startMatch(matchOpts.keys ? vsOpts() : matchOpts); });
-$('bNext').addEventListener('click', () => { const st = matchOpts.stage + 1, info = stageInfo(st, matchOpts.char); startMatch({ ...matchOpts, stage: st, opp: info.opp, court: info.court, diffObj: info.diffObj, diff: info.tier, len: info.target }); });
+$('bNext').addEventListener('click', () => { const st = matchOpts.stage + 1, info = stageInfo(st, matchOpts.char); const go = () => startMatch(campaignOpts(st, info)); if (info.boss && STORY[info.opp]) playStory(STORY[info.opp], sel.char, info.opp, go); else go(); });
 $('bMap').addEventListener('click', () => { running = false; $('hud').classList.remove('on'); meshes.forEach((m) => scene.remove(m)); meshes = []; game = null; campChapter = Math.min(10, Math.ceil((save.campaign.cleared + 1) / 10)); renderCampaign(); showScreen('campaign'); });
 $('bChange').addEventListener('click', () => { $('hud').classList.remove('on'); renderSelect(); showScreen('select'); });
 const muteLabel = () => ($('bMute').textContent = 'Sound: ' + (save.muted ? 'off' : 'on'));
@@ -4076,6 +4479,7 @@ if (window.plAuth) {
     if (u && (!save.nick || save.nick === 'Player')) { save.nick = String(u.displayName || (window.plAuth.email() || '').split('@')[0] || 'Player').split(' ')[0].slice(0, 14); persist(); if ($('onNick')) $('onNick').value = NICK(); }
     if (!u) { netLeave(); NET.room = null; }
     renderAuth(); if (u && $('online').classList.contains('on')) netConnect();
+    if (u) rankLoad();
   });
 }
 $('bEmailGo').addEventListener('click', async () => { try { await window.plAuth.signInEmail($('onEmail').value); netSay('Signed in. Create a room or join one.'); } catch (e) { netSay(e && e.code === 'bad-email' ? 'Please type a valid email, like juan@gmail.com.' : (e && /admin-restricted|operation-not-allowed/.test(e.code || '')) ? 'Online login is not switched on yet. The game owner needs to enable Anonymous sign-in in Firebase.' : 'Could not sign in (' + ((e && e.code) || 'error') + '). Check your internet and try again.'); } });
@@ -4109,23 +4513,24 @@ function renderRooms() {
   }
 }
 const randCode = () => Array.from({ length: 4 }, () => 'abcdefghjkmnpqrstuvwxyz'[Math.floor(Math.random() * 23)]).join('');
-async function netHost() {
+const myUid = () => (window.plAuth && window.plAuth.user() ? window.plAuth.user().uid : '');
+async function netHost(fixedCode, tourney) {
   const room = await netConnect(); if (!room) return;
   await netLeaveRoom();
-  NET.role = 'host'; NET.code = randCode(); NET.order = []; NET.slots = {};
+  NET.role = 'host'; NET.code = fixedCode || randCode(); NET.order = []; NET.slots = {}; NET.tourney = tourney || null;
   try { NET.rm = await room.join('pl-' + NET.code); } catch (e) { netSay('Could not open a room: ' + (e && e.code || 'error')); return; }
-  room.presence({ hosting: { code: NET.code, fmt: sel.format || '1v1', nick: NICK() } }).catch(() => {});
+  if (!tourney) room.presence({ hosting: { code: NET.code, fmt: sel.format || '1v1', nick: NICK() } }).catch(() => {});
   NET.unsub.push(NET.rm.onPeers(() => { netHostLobby(); renderLobby(); }));
   NET.lobbyKey = null; netHostLobby(true); renderLobby(); renderOnlineFmt();
 }
-async function netJoin(code) {
-  code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 6);
+async function netJoin(code, tourney) {
+  code = String(code || '').toLowerCase().replace(/[^a-z0-9]/g, '').slice(0, 14); NET.tourney = tourney || null;
   if (!code) { netSay('Type the room code first.'); return; }
   const room = await netConnect(); if (!room) return;
   await netLeaveRoom();
   NET.role = 'guest'; NET.code = code;
   try { NET.rm = await room.join('pl-' + code); } catch (e) { netSay('Could not join that room.'); return; }
-  NET.rm.presence({ role: 'guest', nick: NICK(), char: sel.char, bonus: bonusOf(sel.char).stats }).catch(() => {});
+  NET.rm.presence({ role: 'guest', nick: NICK(), char: sel.char, bonus: bonusOf(sel.char).stats, uid: myUid(), rt: RANK.rating }).catch(() => {});
   NET.unsub.push(NET.rm.onPeers(() => { renderLobby(); netGuestWatchStart(); }));
   renderLobby();
 }
@@ -4146,7 +4551,8 @@ function netHostLobby(force) {
   const seats = (sel.format === '2v2') ? [2, 1, 3] : [1];
   NET.slots = {}; NET.order.forEach((pid, i) => { if (i < seats.length) NET.slots[pid] = seats[i]; });
   const myId = myPeer(NET.rm);
-  NET.rm.presence({ role: 'host', nick: NICK(), char: sel.char, fmt: sel.format || '1v1', court: sel.court || 'manila', len: sel.len || 11, slots: { ...NET.slots, ...(myId ? { [myId]: 0 } : {}) }, start: NET.start || null }).catch(() => {});
+  if (NET.tourney) tourAutoStart();
+  NET.rm.presence({ role: 'host', uid: myUid(), rt: RANK.rating, nick: NICK(), char: sel.char, fmt: sel.format || '1v1', court: sel.court || 'manila', len: sel.len || 11, slots: { ...NET.slots, ...(myId ? { [myId]: 0 } : {}) }, start: NET.start || null }).catch(() => {});
 }
 function renderLobby() {
   const box = $('onLobby'); if (!box || (running && !$('online').classList.contains('on'))) return;
@@ -4209,7 +4615,16 @@ function netHostInputs(mine) {
   for (const [pid, slot] of Object.entries(NET.slots)) {
     const q = peers.find((x) => x.peer === pid), pl = game.players[slot];
     if (!pl) continue;
-    if (!q) { NET.lost[slot] = (NET.lost[slot] || 0) + 1; if (NET.lost[slot] > 180 && pl.ctrl !== 'ai') { pl.ctrl = 'ai'; showMsg('', `${pl.nick || 'Your friend'} left. An AI player takes over.`, 2500); } continue; }
+    if (!q) {
+      NET.lost[slot] = (NET.lost[slot] || 0) + 1;
+      if (pl.ctrl !== 'ai') {
+        const secs = Math.ceil(20 - NET.lost[slot] / 60);
+        if (secs <= 0) { pl.ctrl = 'ai'; NET.waiting = null; showMsg('', `${pl.nick || 'Your friend'} left. An AI player takes over.`, 2500); }
+        else if (NET.lost[slot] > 20) { NET.waiting = slot; showMsg('WAITING…', `${pl.nick || 'Your friend'} lost connection. Waiting ${secs}s`, 300); }
+      }
+      continue;
+    }
+    if (NET.waiting === slot) { NET.waiting = null; showMsg('BACK!', `${pl.nick || 'Your friend'} reconnected`, 1200); }
     NET.lost[slot] = 0;
     const inp = q.presence && q.presence.in; if (!inp || pl.ctrl === 'ai') continue;
     per[slot] = { mx: Math.max(-1, Math.min(1, +inp.mx || 0)), mz: Math.max(-1, Math.min(1, +inp.mz || 0)), am: !!inp.am };
@@ -4241,7 +4656,7 @@ function netGuestFrame(dt, wIn) {
   NET.my.mx = R2(wIn.mx); NET.my.mz = R2(wIn.mz); NET.my.am = swipeMode() ? 1 : 0;
   NET.rm.presence({ in: NET.my }).catch(() => {});
   const hostP = NET.rm.peers().find((q) => q.presence && q.presence.role === 'host');
-  if (!hostP) { NET.hostGone += dt; if (NET.hostGone > 5) { showMsg('HOST LEFT', 'The match ended because the host left.', 0); running = false; setTimeout(toMenu, 2500); } return; }
+  if (!hostP) { NET.hostGone += dt; if (NET.hostGone > 20) { showMsg('HOST LEFT', 'The match ended because the host left.', 0); running = false; setTimeout(toMenu, 2500); } else if (NET.hostGone > 1) showMsg('WAITING…', `Host lost connection. Waiting ${Math.ceil(20 - NET.hostGone)}s`, 300); return; }
   NET.hostGone = 0;
   const S = hostP.presence.g;
   const g = game, b = g.ball;
@@ -4264,9 +4679,217 @@ function netGuestFrame(dt, wIn) {
   }
 }
 function netEndMatch() {
+  rankAfterMatch(); tourneyAfterMatch();
   // the room stays open: the host can start a rematch from the lobby
   if (NET.role === 'host') { NET.start = null; netHostLobby(); }
 }
+
+// ================= ONLINE EXTRAS: quick chat, ranks, tournaments =================
+// ----- quick chat & emotes -----
+const CHAT = ['Nice shot! 👏', 'Kaya mo yan! 💪', 'GG! 🤝', 'Wow! 🔥', 'Oops 😅', 'Haha 😂', 'Rematch? 🔁', "Let's go! 😎"];
+NET.chatSeq = 0; NET.chatSeen = {};
+const bubbles = [];
+function showBubble(slot, text) {
+  const el = document.createElement('div'); el.className = 'bubble'; el.textContent = text; $('hud').appendChild(el);
+  bubbles.push({ el, slot, t: 2.8 }); sfx.click();
+}
+function sendChat(i) {
+  if (!NET.rm || !online()) return;
+  NET.rm.presence({ chat: [++NET.chatSeq, i] }).catch(() => {});
+  showBubble(me, CHAT[i]); $('chatPal').hidden = true;
+}
+function slotOfPeer(peer) {
+  if (!NET.rm) return null;
+  if (NET.role === 'host') { if (peer === myPeer(NET.rm)) return 0; return NET.slots[peer]; }
+  const hostP = NET.rm.peers().find((q) => q.presence && q.presence.role === 'host');
+  if (hostP && hostP.peer === peer) return 0;
+  return hostP && hostP.presence.slots ? hostP.presence.slots[peer] : null;
+}
+function chatFrame(dt) {
+  if (NET.rm && online()) for (const q of NET.rm.peers()) {
+    if (q.sameTab) continue; const c = q.presence && q.presence.chat;
+    if (!Array.isArray(c) || !(c[0] > (NET.chatSeen[q.peer] || 0))) continue;
+    NET.chatSeen[q.peer] = c[0]; const slot = slotOfPeer(q.peer), i = +c[1];
+    if (slot != null && CHAT[i]) showBubble(slot, CHAT[i]);
+  }
+  for (let k = bubbles.length - 1; k >= 0; k--) {
+    const b = bubbles[k]; b.t -= dt;
+    const m = meshes[b.slot];
+    if (b.t <= 0 || !m) { b.el.remove(); bubbles.splice(k, 1); continue; }
+    const v = new THREE.Vector3(m.position.x, 6.2, m.position.z).project(camera);
+    b.el.style.left = ((v.x + 1) / 2) * innerWidth + 'px'; b.el.style.top = ((1 - v.y) / 2) * innerHeight + 'px';
+    b.el.style.opacity = Math.min(1, b.t * 2); b.el.hidden = v.z > 1;
+  }
+}
+{
+  const pal = $('chatPal');
+  CHAT.forEach((t, i) => { const b = document.createElement('button'); b.textContent = t; b.onclick = () => sendChat(i); pal.appendChild(b); });
+  $('bChat').addEventListener('click', () => { pal.hidden = !pal.hidden; });
+}
+
+// ----- ranks (Elo rating) and leaderboards: web version -----
+const RANK = { rating: 1000, wins: 0, losses: 0, loaded: false };
+const TIERS = [[0, 'Bronze', '#cd7f32'], [1100, 'Silver', '#c0c7d0'], [1250, 'Gold', '#fcd116'], [1400, 'Platinum', '#7fe7ff'], [1600, 'Legend', '#ff5ac8']];
+const tierOf = (r) => { let t = TIERS[0]; for (const x of TIERS) if (r >= x[0]) t = x; return t; };
+function weekKey(d = new Date()) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate())); const day = t.getUTCDay() || 7; t.setUTCDate(t.getUTCDate() + 4 - day); const y0 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1)); return t.getUTCFullYear() + 'w' + Math.ceil(((t - y0) / 86400000 + 1) / 7); }
+async function rankLoad() {
+  if (!window.plRank || !myUid()) return;
+  try { const r = await window.plRank.me(); if (r) Object.assign(RANK, { rating: +r.rating || 1000, wins: +r.wins || 0, losses: +r.losses || 0 }); RANK.loaded = true; } catch (e) {}
+}
+async function rankAfterMatch() {
+  if (!window.plRank || !myUid() || !game || game.state !== 'over' && game.winner == null) return;
+  const won = game.winner === myTeam();
+  // opponents' ratings come from their room presence (AI players count as 1000)
+  const opp = []; const peers = NET.rm ? NET.rm.peers() : [];
+  game.players.forEach((q, i) => { if (q.team === myTeam()) return; const pid = Object.keys(NET.role === 'host' ? NET.slots : {}).find((k) => NET.slots[k] === i); let rt = 1000; const pr = peers.find((x) => (x.presence && (slotOfPeer(x.peer) === i))); if (pr && pr.presence.rt) rt = Math.max(600, Math.min(3000, +pr.presence.rt || 1000)); if (q.ctrl === 'ai') rt = 1000; opp.push(rt); });
+  const oppR = opp.length ? opp.reduce((a, b) => a + b, 0) / opp.length : 1000;
+  const exp = 1 / (1 + Math.pow(10, (oppR - RANK.rating) / 400));
+  const delta = Math.round(32 * ((won ? 1 : 0) - exp));
+  RANK.rating = Math.max(600, RANK.rating + delta); if (won) RANK.wins++; else RANK.losses++;
+  try {
+    const wk = weekKey(), prev = await window.plRank.me();
+    const ww = prev && prev.wk === wk ? +prev.ww || 0 : 0;
+    await window.plRank.save({ name: NICK(), rating: RANK.rating, wins: RANK.wins, losses: RANK.losses, wk, ww: ww + (won ? 1 : 0), at: Date.now() });
+    showToast(`Rating ${delta >= 0 ? '+' : ''}${delta} → ${RANK.rating} (${tierOf(RANK.rating)[1]})`);
+  } catch (e) {}
+}
+async function openRanks(tab = 'all') {
+  if (!window.plRank) return;
+  showScreen('ranks'); $('rankList').innerHTML = '<small>Loading…</small>';
+  document.querySelectorAll('#rankTabs button').forEach((b) => b.setAttribute('aria-pressed', b.dataset.tab === tab));
+  if (!myUid()) { const em = window.plAuth.email && window.plAuth.email(); if (em) { try { await window.plAuth.signInEmail(em); } catch (e) {} } }
+  if (!myUid()) { $('rankMe').textContent = 'Sign in on the Online VS screen (email only) to get a rank.'; $('rankList').innerHTML = ''; return; }
+  await rankLoad();
+  const t = tierOf(RANK.rating), nx = TIERS.find((x) => x[0] > RANK.rating);
+  $('rankMe').innerHTML = `<span class="tier" style="--tc:${t[2]}">${t[1]}</span> <b></b> · ${RANK.rating} rating · ${RANK.wins}W ${RANK.losses}L${nx ? ` · ${nx[0] - RANK.rating} to ${nx[1]}` : ''}`;
+  $('rankMe').querySelector('b').textContent = NICK();
+  let rows = [];
+  try { rows = tab === 'all' ? await window.plRank.top() : (await window.plRank.week(weekKey())).sort((a, b) => (b.ww || 0) - (a.ww || 0)).slice(0, 50); } catch (e) { $('rankList').innerHTML = '<small>Could not load the leaderboard. Check your internet.</small>'; return; }
+  const list = $('rankList'); list.innerHTML = '';
+  if (!rows.length) list.innerHTML = '<small>No players yet. Play an Online VS match to get on the board!</small>';
+  rows.forEach((r, i) => {
+    const d = document.createElement('div'), tt = tierOf(+r.rating || 1000); d.className = 'rrow' + (r.uid === myUid() ? ' me' : '');
+    d.innerHTML = `<b class="pos">${i + 1}</b><span class="nm"></span><span class="tier" style="--tc:${tt[2]}">${tt[1]}</span><span>${tab === 'all' ? (+r.rating || 1000) : (r.ww || 0) + ' wins'}</span><small>${+r.wins || 0}W ${+r.losses || 0}L</small>`;
+    d.querySelector('.nm').textContent = String(r.name || 'Player').slice(0, 14); list.appendChild(d);
+  });
+}
+document.querySelectorAll('#rankTabs button').forEach((b) => b.addEventListener('click', () => openRanks(b.dataset.tab)));
+$('bRanks').addEventListener('click', () => openRanks('all'));
+$('bRanksBack').addEventListener('click', () => { renderWallet(); showScreen('title'); });
+
+// ----- office tournament (web version): bracket of 4 / 8 / 16, matches played as online rooms -----
+const TOUR = { code: null, data: null, off: null, size: 8 };
+const tourKey = (r, m) => r + '-' + m;
+function bracket(d) {
+  // rounds[r][m] = { a, b, w } with byes auto-advancing
+  const size = d.size || 8, order = (d.order || []).slice(0, size); while (order.length < size) order.push(null);
+  const rounds = []; let cur = order;
+  for (let r = 0; cur.length > 1; r++) {
+    const ms = [];
+    for (let m = 0; m < cur.length / 2; m++) {
+      const a = cur[2 * m], b = cur[2 * m + 1]; let w = (d.res || {})[tourKey(r, m)] || null;
+      if (!w && a && !b) w = a; if (!w && b && !a) w = b;
+      ms.push({ a, b, w });
+    }
+    rounds.push(ms); cur = ms.map((x) => x.w);
+  }
+  return rounds;
+}
+const tName = (uid) => (uid && TOUR.data && TOUR.data.players && TOUR.data.players[uid] ? String(TOUR.data.players[uid].n || 'Player').slice(0, 14) : uid ? '…' : 'BYE');
+async function tourEnsureSignIn() {
+  if (myUid()) return true;
+  const em = (window.plAuth.email && window.plAuth.email()) || prompt('Your email (no password needed):', '');
+  if (!em) return false;
+  try { await window.plAuth.signInEmail(em); return !!myUid(); } catch (e) { showToast('Could not sign in. Check your internet.'); return false; }
+}
+function tourWatch(code) {
+  if (TOUR.off) TOUR.off();
+  TOUR.code = code; TOUR.off = window.plTourney.watch(code, (d) => { TOUR.data = d; renderTour(); });
+}
+async function tourCreate() {
+  if (!(await tourEnsureSignIn())) return;
+  const code = randCode() + randCode().slice(0, 2), name = ($('tourName').value || 'HC Office Cup').slice(0, 30);
+  await window.plTourney.create(code, { name, host: myUid(), size: TOUR.size, status: 'lobby', created: Date.now(), players: { [myUid()]: { n: NICK(), c: sel.char } } });
+  tourWatch(code); showToast(`Tournament created! Code: ${code.toUpperCase()}`);
+}
+async function tourJoin() {
+  const code = ($('tourCode').value || '').toLowerCase().replace(/[^a-z0-9]/g, '');
+  if (!code) { showToast('Type the tournament code'); return; }
+  if (!(await tourEnsureSignIn())) return;
+  const ok = await window.plTourney.join(code, myUid(), { n: NICK(), c: sel.char });
+  if (!ok) { showToast('Tournament not found, already started, or full'); return; }
+  tourWatch(code);
+}
+function renderTour() {
+  const d = TOUR.data, box = $('tourBox');
+  $('tourStart').hidden = true;
+  if (!TOUR.code) { box.innerHTML = '<small>Create a tournament for your office, or join one with its code.</small>'; return; }
+  if (!d) { box.innerHTML = '<small>Tournament not found.</small>'; return; }
+  const isHost = d.host === myUid(), players = Object.keys(d.players || {});
+  box.innerHTML = `<div class="tourhead"><b></b> · Code <span class="code">${TOUR.code.toUpperCase()}</span> · ${players.length}/${d.size} players · ${d.status === 'lobby' ? 'waiting to start' : d.status === 'done' ? 'finished' : 'in progress'}</div>`;
+  box.querySelector('b').textContent = d.name || 'Tournament';
+  if (d.status === 'lobby') {
+    const ul = document.createElement('div'); ul.className = 'tplayers';
+    players.forEach((u) => { const s = document.createElement('span'); s.textContent = tName(u) + (u === d.host ? ' (host)' : ''); ul.appendChild(s); });
+    box.appendChild(ul);
+    $('tourStart').hidden = !isHost; $('tourStart').disabled = players.length < 2;
+    return;
+  }
+  const rounds = bracket(d), br = document.createElement('div'); br.className = 'bracket';
+  let myMatch = null;
+  rounds.forEach((ms, r) => {
+    const col = document.createElement('div'); col.className = 'bcol';
+    const h = document.createElement('small'); h.textContent = r === rounds.length - 1 ? 'Final' : r === rounds.length - 2 ? 'Semifinals' : 'Round ' + (r + 1); col.appendChild(h);
+    ms.forEach((x, m) => {
+      const c = document.createElement('div'); c.className = 'bm';
+      for (const u of [x.a, x.b]) { const s = document.createElement('div'); s.className = 'bp' + (x.w && x.w === u ? ' win' : x.w ? ' lose' : '') + (u === myUid() ? ' me' : ''); s.textContent = tName(u); c.appendChild(s); }
+      if (!x.w && x.a && x.b && (x.a === myUid() || x.b === myUid())) myMatch = { r, m, a: x.a, b: x.b };
+      col.appendChild(c);
+    });
+    br.appendChild(col);
+  });
+  box.appendChild(br);
+  const champ = rounds[rounds.length - 1][0].w;
+  if (champ) { const c = document.createElement('div'); c.className = 'champ'; c.textContent = `🏆 Champion: ${tName(champ)}`; box.prepend(c); if (d.status !== 'done' && d.host === myUid()) window.plTourney.update(TOUR.code, { status: 'done' }).catch(() => {}); if (champ === myUid() && !save.stats['tour_' + TOUR.code]) { save.stats['tour_' + TOUR.code] = 1; track('tourneywin'); } }
+  if (myMatch) {
+    const vs = myMatch.a === myUid() ? myMatch.b : myMatch.a, b = document.createElement('button'); b.className = 'btn'; b.textContent = `▶ Play your match vs ${tName(vs)}`;
+    b.onclick = () => tourPlay(myMatch); box.prepend(b);
+  }
+}
+async function tourStart() {
+  const d = TOUR.data; if (!d || d.host !== myUid()) return;
+  const ps = Object.keys(d.players || {}); for (let i = ps.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [ps[i], ps[j]] = [ps[j], ps[i]]; }
+  const size = ps.length <= 4 ? 4 : ps.length <= 8 ? 8 : 16;
+  // spread byes so top seeds get them in round 1
+  const order = []; const byes = size - ps.length; let k = 0;
+  for (let m = 0; m < size / 2; m++) { order.push(ps[k++] || null); order.push(m < byes ? null : ps[k++] || null); }
+  await window.plTourney.update(TOUR.code, { size, order, status: 'live', res: {} });
+}
+// a tournament match is an online room with a fixed code; player A hosts, B joins, and it starts by itself
+async function tourPlay(x) {
+  const code = ('t' + TOUR.code + x.r + 'm' + x.m).slice(0, 14);
+  const t = { code: TOUR.code, r: x.r, m: x.m, a: x.a, b: x.b };
+  sel.format = '1v1'; showScreen('online'); renderOnlineFmt();
+  if (x.a === myUid()) { await netHost(code, t); netSay('Tournament match: waiting for your opponent to join…'); }
+  else { await netJoin(code, t); netSay('Tournament match: waiting for the host to start…'); }
+}
+function tourAutoStart() {
+  // the tournament host side starts as soon as the opponent is in the room
+  if (NET.role === 'host' && NET.tourney && !running && NET.rm && Object.keys(NET.slots).length >= 1 && !NET.start) setTimeout(() => { if (!running && NET.tourney && !NET.start) netStart(); }, 1200);
+}
+async function tourneyAfterMatch() {
+  const t = NET.tourney; if (!t || !window.plTourney || NET.role !== 'host' || !game) return;
+  const winUid = game.winner === 0 ? t.a : t.b;   // host (slot 0) is player A
+  try { await window.plTourney.result(t.code, tourKey(t.r, t.m), winUid); } catch (e) {}
+  NET.tourney = null;
+}
+$('tourCreate').addEventListener('click', tourCreate);
+$('tourJoin').addEventListener('click', tourJoin);
+$('tourStart').addEventListener('click', tourStart);
+document.querySelectorAll('#tourSize button').forEach((b) => b.addEventListener('click', () => { TOUR.size = +b.dataset.n; document.querySelectorAll('#tourSize button').forEach((x) => x.setAttribute('aria-pressed', x === b)); }));
+$('bTour').addEventListener('click', () => { showScreen('tourney'); renderTour(); });
+$('bTourBack').addEventListener('click', () => { renderWallet(); showScreen('title'); });
+if (window.plRank) { $('bRanks').hidden = false; $('bTour').hidden = false; }
 
 // ================= SKILL FX + CINEMATICS =================
 const FXC = { wind: 0x7dffd8, typhoon: 0x5fe3ff, fire: 0xff7a1a, volcano: 0xff3b1a, laser: 0x3ff4ff, grid: 0x7fe0c2, snipe: 0xff2d6f, iron: 0xc9d3e6, spark: 0xffb347, lightning: 0xfff35c, gold: 0xf2c230, crown: 0xffd700, shadow: 0xb06bff, blossom: 0xff8fb1, quake: 0xfca311, petal: 0xd8c4ff, breeze: 0x5fe3c0, ember: 0xff5a36, ink: 0xff3355, mirror: 0x9ff3ff, stone: 0xc2b280, chess: 0x9fb4c7, nanay: 0xff6fa8 };
@@ -4279,7 +4902,7 @@ for (let i = 0; i < 380; i++) {
 }
 let partI = 0;
 function burst(x, y, z, o) {
-  const n = o.n || 20;
+  const n = Math.max(4, Math.round((o.n || 20) * (window.FXQ || 1)));
   for (let k = 0; k < n; k++) {
     const p = parts[partI++ % parts.length];
     const a = Math.random() * Math.PI * 2, el = (o.up != null ? o.up : 0.5) + Math.random() * (o.spreadUp || 0.5), sp = (o.speed || 8) * (0.5 + Math.random() * 0.8);
@@ -4638,11 +5261,12 @@ function frame(now) {
     readInput();
     const wIn = { mx: input.mx * mySide(), mz: input.mz * mySide() };
     if (isGuest()) netGuestFrame(rawDt, wIn);
-    else if (matchOpts.online) { const per = netHostInputs(wIn); game.update(rawDt * TIME_SCALE * cineScale(), { per }); netHostFrame(); }
+    else if (matchOpts.online) { const per = netHostInputs(wIn); if (NET.waiting == null) game.update(rawDt * TIME_SCALE * cineScale(), { per }); netHostFrame(); }
     else game.update(rawDt * TIME_SCALE * cineScale(), wIn);
+    recFrame(); gfxWatch(rawDt);
     handleEvents();
     refreshSkillButtons();
-  }
+  } else if (game && REPLAY) stepReplay(rawDt);
   if (game) {
     game.players.forEach((p, i) => animateChar(meshes[i], p, rawDt));
     const b = game.ball;
@@ -4670,7 +5294,7 @@ function frame(now) {
   venue.kitchenFlash(kitchenFlash > 0 ? (Math.sin(kitchenFlash * 20) > 0 ? 0.55 : 0.15) : 0);
   crowdJump.t = Math.max(0, crowdJump.t - rawDt);
   venue.update(now, rawDt, crowdJump.t);
-  updateFx(rawDt, now);
+  updateFx(rawDt, now); chatFrame(rawDt);
   drawAim(); drawStrokeCue(); drawHoldGauge();
   if (!cineCamera(rawDt)) updateCamera(rawDt);
   if (shake > 0) { shake = Math.max(0, shake - rawDt); camera.position.x += (Math.random() - 0.5) * shake * 1.6; camera.position.y += (Math.random() - 0.5) * shake * 1.2; }
@@ -4682,5 +5306,5 @@ requestAnimationFrame(frame);
 window.__pl = { get game() { return game; }, startMatch, sel, makePortraits, venue, camera, get me() { return me; } };
 }
 </script>
-</body>
+<script>if('serviceWorker' in navigator && location.protocol==='https:' && !window.HCPB) addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));</script></body>
 </html>

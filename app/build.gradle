@@ -1,0 +1,36 @@
+plugins { id 'com.android.application' }
+
+def runNo = (System.getenv('GITHUB_RUN_NUMBER') ?: '1').toInteger()
+
+android {
+    namespace 'com.hcpickleball.app'
+    compileSdk 34
+    defaultConfig {
+        applicationId 'com.hcpickleball.app'
+        minSdk 24
+        targetSdk 34
+        versionCode runNo
+        versionName "1.0.${runNo}"
+    }
+    // The signing key is never stored in this public repo. The build workflow writes it from the
+    // encrypted GitHub secrets HCPB_KEYSTORE_B64 and HCPB_KEYSTORE_PASSWORD.
+    def ksPass = System.getenv('HCPB_KEYSTORE_PASSWORD')
+    signingConfigs {
+        release {
+            storeFile file('release.jks')
+            storePassword ksPass
+            keyAlias 'hcpb'
+            keyPassword ksPass
+        }
+    }
+    buildTypes {
+        release { minifyEnabled false; signingConfig signingConfigs.release }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+    lint { abortOnError false; checkReleaseBuilds false }
+}
+
+dependencies { implementation 'androidx.webkit:webkit:1.11.0' }

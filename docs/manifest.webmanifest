@@ -1,0 +1,16 @@
+{
+  "name": "HC-PickleBall",
+  "short_name": "HC-PickleBall",
+  "description": "Filipino anime-style 3D pickleball: Campaign, VS, Online VS and office tournaments.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "fullscreen",
+  "orientation": "landscape",
+  "background_color": "#0b1638",
+  "theme_color": "#0038a8",
+  "icons": [
+    { "src": "icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icons/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
