@@ -79,6 +79,32 @@ body.apk .bFull,body.apk #bFullHud,body.apk #bFull2,body.apk #bSignIn{display:no
 #title .tb.pulse{border-color:var(--sun)}
 #bTut.pulse{animation:tutglow 1.4s infinite}
 @media (max-height:460px){#title .wrap{gap:10px}#title .logo small{display:none}#title h1.l1{font-size:clamp(28px,6.2vw,58px)!important}#title .tag{display:none}#title .btn.big{padding:10px 20px;font-size:16px}}
+
+/* skill cut-ins */
+#cutins{position:fixed;inset:0;z-index:14;pointer-events:none;overflow:hidden}
+.cut{position:absolute;top:13%;width:min(46vw,440px);height:min(50vh,250px);--fx:#fcd116}
+.cut.left{left:0;animation:cutL 1.3s cubic-bezier(.2,.9,.2,1) forwards}
+.cut.right{right:0;animation:cutR 1.3s cubic-bezier(.2,.9,.2,1) forwards}
+.cut.big.left{animation-name:cutL;animation-duration:1.75s}.cut.big.right{animation-duration:1.75s}
+.cut .bg{position:absolute;inset:0;background:linear-gradient(100deg,color-mix(in srgb,var(--fx) 85%,#000) 0%,color-mix(in srgb,var(--fx) 45%,#000) 55%,rgba(0,0,0,0) 100%);clip-path:polygon(0 8%,100% 0,82% 100%,0 92%);box-shadow:inset 0 0 0 3px var(--fx)}
+.cut.right .bg{background:linear-gradient(260deg,color-mix(in srgb,var(--fx) 85%,#000) 0%,color-mix(in srgb,var(--fx) 45%,#000) 55%,rgba(0,0,0,0) 100%);clip-path:polygon(0 0,100% 8%,100% 92%,18% 100%)}
+.cut .lines{position:absolute;inset:0;background:repeating-linear-gradient(100deg,transparent 0 14px,rgba(255,255,255,.28) 14px 16px);clip-path:polygon(0 8%,100% 0,82% 100%,0 92%);animation:cutLines .35s linear infinite;mix-blend-mode:overlay}
+.cut.right .lines{clip-path:polygon(0 0,100% 8%,100% 92%,18% 100%);animation-direction:reverse}
+.cut .body{position:absolute;bottom:-4%;height:118%;filter:drop-shadow(0 0 10px var(--fx)) drop-shadow(0 8px 10px rgba(0,0,0,.6));animation:cutBody 1.3s ease-out forwards}
+.cut.left .body{left:2%}.cut.right .body{right:2%;transform:scaleX(-1)}
+.cut .face{position:absolute;top:6%;width:30%;aspect-ratio:1;border-radius:50%;overflow:hidden;border:4px solid #fff;box-shadow:0 0 0 4px var(--fx),0 0 24px var(--fx);background:#0b1638}
+.cut.left .face{left:46%}.cut.right .face{right:46%}
+.cut .face img{width:100%;height:100%;object-fit:cover;transform:scale(1.25) translateY(6%)}
+.cut .txt{position:absolute;bottom:10%;max-width:62%}
+.cut.left .txt{left:40%}.cut.right .txt{right:40%;text-align:right}
+.cut .txt small{display:block;font-weight:900;font-size:11px;letter-spacing:1.5px;color:#fff;text-shadow:0 1px 3px #000}
+.cut .txt b{display:block;font:400 clamp(18px,3.4vw,30px) Bungee,sans-serif;line-height:1;color:#fff;text-shadow:0 3px 0 var(--fx),0 5px 14px rgba(0,0,0,.7)}
+.cut.big .txt b{font-size:clamp(22px,4.2vw,38px)}
+.cut.big .bg{box-shadow:inset 0 0 0 4px #fff,inset 0 0 40px var(--fx)}
+@keyframes cutL{0%{transform:translateX(-105%) skewX(-8deg)}14%{transform:translateX(0) skewX(-8deg)}20%{transform:translateX(0) skewX(0)}82%{transform:translateX(0);opacity:1}100%{transform:translateX(-30%);opacity:0}}
+@keyframes cutR{0%{transform:translateX(105%) skewX(8deg)}14%{transform:translateX(0) skewX(8deg)}20%{transform:translateX(0) skewX(0)}82%{transform:translateX(0);opacity:1}100%{transform:translateX(30%);opacity:0}}
+@keyframes cutLines{to{background-position:64px 0}}
+@keyframes cutBody{0%{scale:1.25}25%{scale:1}100%{scale:1.04}}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#0038a8"><link rel="apple-touch-icon" href="icons/icon-180.png"><meta name="apple-mobile-web-app-capable" content="yes"></head>
 <body>
@@ -474,6 +500,7 @@ body.swipe-mode #joyZone{z-index:2}
   <div id="moba"></div>
   <div class="keys">Move WASD/arrows · J or Space hit · K dink · L lob · U drop · I smash · 1 2 3 skills · Esc pause</div>
 </div>
+<div id="cutins" aria-hidden="true"></div>
 <div id="cine" aria-hidden="true"><div class="vig"></div><div class="lines"></div><div class="band"><img id="cineImg" alt=""><div><small id="cineWho"></small><b id="cineName"></b></div></div></div>
 <div id="toast" role="status"></div>
 <div id="rotate" role="dialog" aria-label="Rotate your phone">
@@ -3226,6 +3253,24 @@ function makePortraits(keys, size = 160, gearMap) {
   return out;
 }
 // full-body render for the gear screen
+// action pose for the skill cut-in: s1 dash, s2 power stance, s3 leaping overhead smash
+const actionCache = {};
+function renderAction(key, slot, gear, size = 300) {
+  const id = key + ':' + slot + ':' + (typeof skinOf === 'function' && skinOf(key) ? skinOf(key).t : '');
+  if (actionCache[id]) return actionCache[id];
+  try {
+    makePortraits([], size);
+    const { r, sc, cv } = portraitR;
+    r.setSize(size, Math.round(size * 1.25), false);
+    const cam = new THREE.PerspectiveCamera(34, 0.8, 0.1, 100); cam.position.set(3.5, 5.1, 16.5); cam.lookAt(0, 3.9, 0);
+    const c = makeChar(key, gear); sc.add(c); const u = c.userData;
+    if (slot === 's1') { c.rotation.y = 0.9; u.body.rotation.x = 0.32; u.legs[0].rotation.x = -1.0; u.legs[1].rotation.x = 0.9; u.knees[0].rotation.x = 0.3; u.knees[1].rotation.x = 1.2; u.armR.rotation.x = -1.3; u.armL.rotation.x = 1.1; }
+    else if (slot === 's2') { c.rotation.y = 0.45; u.armR.rotation.z = 2.3; u.armR.rotation.x = -0.3; u.armL.rotation.z = -1.1; u.knees[0].rotation.x = 0.45; u.knees[1].rotation.x = 0.45; u.legs[0].rotation.x = -0.25; u.legs[1].rotation.x = -0.25; u.torso.rotation.y = -0.3; }
+    else { c.rotation.y = 0.6; c.position.y = 0.5; u.armR.rotation.x = -0.7; u.armR.rotation.z = 2.7; u.elbowR.rotation.x = -1.1; u.armL.rotation.z = -1.3; u.torso.rotation.y = 0.6; u.head.rotation.x = -0.25; u.legs[0].rotation.x = -0.7; u.legs[1].rotation.x = 0.5; u.knees[0].rotation.x = 1.0; u.knees[1].rotation.x = 0.4; }
+    setFace(c, 'happy');
+    r.render(sc, cam); const url = cv.toDataURL('image/png'); sc.remove(c); return (actionCache[id] = url);
+  } catch (e) { return ''; }
+}
 function renderFullBody(key, gear, size = 320) {
   try {
     makePortraits([], size);
@@ -3276,6 +3321,9 @@ function startMatch(opts) {
   $('nm0').textContent = teamName(0) + (myTeam() === 0 && opts.online ? ' (you)' : '');
   $('nm1').textContent = teamName(1) + (myTeam() === 1 && opts.online ? ' (you)' : '');
   matchMusic(opts, game); crowdVol(0.3); music.intense(false);
+  cutGear = game.players.map((q, i) => (i === me || (opts.gearFor && opts.gearFor.includes(i))) && loadOf(q.key) ? gearLook(loadOf(q.key)) : null);
+  { ensurePortraits(game.players.map((q) => q.key)); const jobs = []; game.players.forEach((q, i) => ['s1', 's2', 's3'].forEach((sl) => jobs.push([q.key, sl, cutGear[i]])));
+    const run = () => { const j = jobs.shift(); if (!j || !running) return; renderAction(j[0], j[1], j[2]); setTimeout(run, 30); }; setTimeout(run, 400); }
   $('bChat').hidden = !opts.online; $('chatPal').hidden = true; NET.waiting = null;
   $('hudName') && ($('hudName').textContent = CHARACTERS[game.players[me].key].name);
   showScreen(null); $('hud').classList.add('on');
@@ -4310,7 +4358,7 @@ function renderWallet() {
     const c = document.createElement('span'); c.className = 'chip'; c.textContent = t; $('wallet').appendChild(c);
   }
 }
-let portraits = null;
+let portraits = null, cutGear = [];
 let sel = { char: save.last.char || 'jessa', diff: save.last.diff || 'intermediate', len: save.last.len || 11, controls: save.last.controls || 'swipe', opp: save.last.opp || 'streetking', court: save.last.court || 'manila', format: save.last.format || '1v1', partner: save.last.partner || 'rhod' };
 const STAT_LABEL = { speed: 'Speed', power: 'Power', composure: 'Composure', reflex: 'Reflex', stamina: 'Stamina', control: 'Touch' };
 
@@ -4991,12 +5039,31 @@ function showSplash(who, name, fx, slot) {
   void el.offsetWidth; el.classList.add('play');
   clearTimeout(showSplash.t); showSplash.t = setTimeout(() => (el.className = ''), slot === 's3' ? 1500 : 900);
 }
+// skill cut-in: a short, eye-catching side panel with the character's face and action pose.
+// Your team slides in from the left, opponents from the right. Play keeps going underneath.
+function showCutIn(e) {
+  const p = game.players[e.who]; if (!p) return;
+  const mine = p.team === game.players[me].team, big = e.slot === 's3';
+  const col = '#' + new THREE.Color(FXC[e.fx] || 0xffffff).getHexString();
+  const box = $('cutins'), old = box.querySelector(mine ? '.cut.left' : '.cut.right'); if (old) old.remove();
+  const el = document.createElement('div');
+  el.className = 'cut ' + (mine ? 'left' : 'right') + (big ? ' big' : '');
+  el.style.setProperty('--fx', col);
+  const gear = (typeof cutGear !== 'undefined' && cutGear[e.who]) || null;
+  el.innerHTML = `<div class="bg"></div><div class="lines"></div><img class="body" alt=""><div class="face"><img alt=""></div><div class="txt"><small></small><b></b></div>`;
+  el.querySelector('.body').src = renderAction(p.key, e.slot, gear);
+  el.querySelector('.face img').src = (portraits && portraits[p.key]) || '';
+  el.querySelector('small').textContent = (p.nick || p.char.name) + (big ? ' · ULTIMATE' : ' · SKILL');
+  el.querySelector('b').textContent = e.name;
+  box.appendChild(el);
+  setTimeout(() => el.remove(), big ? 1750 : 1300);
+}
 // what each skill looks like when it is activated
 function skillActivated(e) {
   const p = game.players[e.who], c = FXC[e.fx] || 0xffffff, m = meshes[e.who];
   const big = e.slot === 's3', mine = e.who === me, fx = e.fx;
   if (e.slot === 's1' || e.slot === 's2' || e.slot === 's3') {
-    showSplash(e.who, e.name, e.fx, e.slot);
+    showCutIn(e);
     if (big) startCine({ dur: 0.35, scale: 0.45, who: e.who, mode: 'none', fx: e.fx, slot: e.slot, prio: 2 });
     if (m) m.userData.pose = { fx: e.fx, t: big ? 1.3 : 0.7 };
   }
