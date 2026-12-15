@@ -366,8 +366,12 @@ body.slowmo #msg,body.slowmo #pop,body.holding #msg{opacity:0!important}
 #gauge .gspinl{opacity:.9}
 
 .mb.hitbtn{background:radial-gradient(circle at 50% 30%,#ff5a6e,#b00c24);--p:0}
-.mb.hitbtn svg{width:40%;height:40%;margin-bottom:14%}
-.mb.hitbtn .lb{font:400 15px Bungee,sans-serif;bottom:16%}
+.mb.hitbtn .spinico{position:absolute;left:9%;top:9%;width:82%;height:82%;margin:0;filter:drop-shadow(0 2px 2px rgba(0,0,0,.35));transition:transform .2s}
+.mb.hitbtn .lb{font:400 17px Bungee,sans-serif;bottom:auto;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap}
+.mb.hitbtn.spinR .spinico{animation:spinCW .5s linear infinite}
+.mb.hitbtn.spinL .spinico{transform:scaleX(-1);animation:spinCCW .5s linear infinite}
+@keyframes spinCW{to{transform:rotate(360deg)}}
+@keyframes spinCCW{from{transform:scaleX(-1) rotate(0)}to{transform:scaleX(-1) rotate(360deg)}}
 .mb.hitbtn .charge{position:absolute;inset:-7px;border-radius:50%;background:conic-gradient(#ffd23f calc(var(--p) * 360deg),rgba(255,255,255,.15) 0);-webkit-mask:radial-gradient(circle,transparent 62%,#000 64%);mask:radial-gradient(circle,transparent 62%,#000 64%);pointer-events:none}
 .mb.hitbtn.charging{animation:chargeShake .12s linear infinite}
 @keyframes chargeShake{0%,100%{transform:translate(-50%,-50%)}50%{transform:translate(calc(-50% + 1px),calc(-50% - 1px))}}
@@ -3234,8 +3238,10 @@ function buildSkillButtons() {
   const c = game.players[me].char;
   const add = (cls, pos, html, attrs) => { const b = document.createElement('button'); b.className = 'mb ' + cls; b.dataset.pos = pos; b.innerHTML = html; Object.assign(b.dataset, attrs); wrap.appendChild(b); return b; };
   // ONE hit button: tap = smart shot, hold = charge power, drag up = lob, drag down = soft, drag sideways = aim
-  const hb = add('hitbtn', '0,0,118', `<i class="charge"></i>${svg('drive')}<span class="lb">HIT</span>`, {});
-  hb.setAttribute('aria-label', 'Hit: tap for a smart shot, hold to charge power, drag up for lob, down for a soft shot');
+  // HIT: a circular arrow around the button says "you can spin it" (hold and drag left or right)
+  const spinIco = `<svg class="spinico" viewBox="0 0 100 100" aria-hidden="true"><path d="M50 13 A37 37 0 1 1 17.96 31.5" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round"/><polygon points="22.6,23.4 10.4,30.3 21.7,38.7" fill="#fff"/></svg>`;
+  const hb = add('hitbtn', '0,0,118', `<i class="charge"></i>${spinIco}<span class="lb">HIT</span>`, {});
+  hb.setAttribute('aria-label', 'Hit: tap for a smart shot, hold to charge power, drag up for lob, down for a soft shot, left or right for spin');
   // the 3 unique skills, MOBA style, arced around the hit button
   [['s1', 180, 70, 128], ['s2', 134, 70, 128], ['s3', 88, 80, 128]].forEach(([id, d, sz, rr]) => {
     const sk = c.skills[id];
@@ -3309,7 +3315,7 @@ function bindHitButton(b) {
   b.addEventListener('pointermove', (e) => { if (hold && e.pointerId === hold.id) { hold.dx = e.clientX - hold.sx; hold.dy = e.clientY - hold.sy; } });
   const end = (e) => {
     if (!hold || e.pointerId !== hold.id) return;
-    const st = holdState(); hold = null; b.classList.remove('hit', 'charging');
+    const st = holdState(); hold = null; b.classList.remove('hit', 'charging', 'spinL', 'spinR');
     b.style.setProperty('--p', 0); lb.textContent = 'HIT';
     if (e.type === 'pointercancel' || !game) return;
     sendShot(st.type, input.mx || 0, null, st.power, st.spin);
@@ -3320,6 +3326,7 @@ function bindHitButton(b) {
     const st = holdState();
     if (!st) return;
     b.style.setProperty('--p', st.power); b.classList.toggle('charging', st.power > 0);
+    b.classList.toggle('spinL', st.spin < 0); b.classList.toggle('spinR', st.spin > 0);
     lb.textContent = st.label;
   };
 }
