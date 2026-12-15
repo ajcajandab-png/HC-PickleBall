@@ -50,7 +50,7 @@ h1,h2,.brand{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing
     <div class="logo"><small>THE ROAD TO PHILIPPINE CHAMPION</small><h1 class="l1" style="font-size:clamp(34px,8.5vw,78px);white-space:nowrap">HC-PICKLEBALL</h1><span class="brand l2">PH ARENA</span></div>
     <p class="tag">Pick your player, step onto the Manila court and take down the Street King under real pickleball rules.</p>
     <div class="wallet" id="wallet"></div>
-    <div class="row"><button class="btn" id="bCamp">▶ Campaign</button><button class="btn red" id="bPlay">VS Mode</button><button class="btn alt" id="bGear1">Gear</button><button class="btn alt" id="bHelp1">How to play</button><button class="btn alt bFull" aria-label="Full screen">⛶ Full screen</button></div>
+    <div class="row"><button class="btn" id="bCamp">▶ Campaign</button><button class="btn alt" id="bTut">🎓 Tutorial</button><button class="btn red" id="bPlay">VS Mode</button><button class="btn alt" id="bGear1">Gear</button><button class="btn alt" id="bHelp1">How to play</button><button class="btn alt" id="bCloud" hidden>☁ Cloud save</button><button class="btn alt bFull" aria-label="Full screen">⛶ Full screen</button></div>
     <p class="proto">Prototype build · Campaign, VS (1v1 and 2v2) and Online VS · new: HC Mandaue Office Court</p>
   </div>
 </section>
@@ -102,6 +102,7 @@ h1,h2,.brand{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing
       <div class="seg" id="segCtl"><span>Controls</span></div>
       <div class="seg" id="segView"><span>Camera</span></div>
       <div class="campanel" id="camSel" aria-label="Adjust the third-person camera"></div>
+      <div class="seg"><span>Sound</span></div><div class="campanel" id="sndSel" aria-label="Sound settings"></div>
     </div>
     <div class="vs" id="vsLine"></div>
     <div class="row"><button class="btn" id="bStart">Start vs AI ▶</button><button class="btn red" id="bOnline">Online VS 🌐</button><button class="btn alt" id="bGear2">Gear & upgrades</button></div>
@@ -124,6 +125,10 @@ h1,h2,.brand{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing
 #csheet .x{position:absolute;top:10px;right:10px;width:44px;height:44px;border-radius:12px;background:rgba(0,0,0,.35);font-size:20px;font-weight:900}
 #csheet .st{display:grid;gap:5px;margin:8px 0}
 .campanel{display:grid;gap:4px;max-width:420px}
+.setgrid{display:grid;gap:10px}
+@media (min-width:640px){.setgrid{grid-template-columns:1fr 1fr}#pause .panel{max-width:min(860px,96vw)}}
+#pause .panel,.modal .panel{max-height:94vh;overflow-y:auto}
+.camrow{min-height:30px}
 .camrow{display:grid;grid-template-columns:70px 1fr 96px;align-items:center;gap:8px;font-size:12px;font-weight:800}
 .camrow input{width:100%;accent-color:var(--sun)}
 .campanel .btn{justify-self:start;padding:6px 12px;font-size:12px}
@@ -271,6 +276,15 @@ h1,h2,.brand{font-family:Bungee,Impact,sans-serif;font-weight:400;letter-spacing
 .mbar i{position:absolute;inset:0 auto 0 0;border-radius:9px;transition:width .15s}
 .mbar.st i{background:linear-gradient(90deg,#1fbf6a,#a6ffcb)}.mbar.en i{background:linear-gradient(90deg,#1f7ae0,#7fd1ff)}
 .mbar span{position:absolute;inset:0;font-size:8.5px;font-weight:900;line-height:11px;padding-left:6px;letter-spacing:.5px;text-shadow:0 1px 2px #000}
+#bTut.pulse{animation:tutglow 1.4s infinite}
+@keyframes tutglow{0%,100%{box-shadow:0 0 0 0 rgba(252,209,22,.7)}50%{box-shadow:0 0 0 10px rgba(252,209,22,0)}}
+#tut{position:absolute;padding:8px 11px!important;left:calc(12px + env(safe-area-inset-left));top:calc(76px + env(safe-area-inset-top));width:min(330px,36vw);background:rgba(8,14,40,.88);border:2px solid var(--sun);border-radius:16px;padding:10px 14px;z-index:6;display:grid;gap:6px;box-shadow:0 8px 24px rgba(0,0,0,.4)}
+#tut .tstep{font:400 12px Bungee,sans-serif;color:var(--sun);letter-spacing:1px}
+#tut .ttxt{font-weight:800;font-size:12.5px;line-height:1.3}
+#tut .row{gap:6px}#tut .btn{padding:6px 12px;font-size:12px}
+#tut.done{animation:tutpop .5s}
+@keyframes tutpop{0%{transform:scale(.9)}60%{transform:scale(1.05)}100%{transform:scale(1)}}
+body.tutorial #msg{display:none}
 #msg{position:absolute;left:50%;top:20%;transform:translateX(-50%);text-align:center;max-width:min(80vw,560px);font-weight:900;font-size:16px;text-shadow:0 2px 6px rgba(0,0,0,.75);transition:opacity .25s}
 #msg .big{display:block;font:400 clamp(24px,5vw,40px) Bungee,sans-serif;color:var(--sun);text-shadow:0 4px 0 var(--red),0 6px 14px rgba(0,0,0,.5)}
 #pop{position:absolute;left:50%;top:13%;transform:translateX(-50%) scale(1);font:400 24px Bungee,sans-serif;opacity:0;transition:opacity .2s,transform .2s;text-shadow:0 3px 0 rgba(0,0,0,.4);white-space:nowrap}
@@ -383,6 +397,7 @@ body.swipe-mode #joyZone{z-index:2}
   <button id="bFullHud" class="bFull" aria-label="Full screen"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button>
   <div id="pop"></div>
   <div id="msg"></div>
+  <div id="tut" hidden aria-live="polite"></div>
   <div id="swipeZone" aria-label="Swipe to aim, release to hit"></div>
   <div id="aimTag"></div>
   <div id="gauge" aria-live="polite"><div class="grow1"><b class="gtype">DRIVE</b><span class="gpct">0%</span></div><div class="gbar"><i class="gfill"></i><span class="t1"></span><span class="t2"></span></div><div class="grow1"><span class="gspin"><svg viewBox="0 0 40 24"><circle cx="20" cy="12" r="7" fill="#eaff3a" stroke="#1a1300" stroke-width="1.5"/><path class="arc" d="M8 6 C 2 12, 6 20, 14 21" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/><path class="arr" d="M14 21 l-5 1 l2 -4" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="gspinl">No spin</span></div></div>
@@ -419,9 +434,21 @@ body.swipe-mode #joyZone{z-index:2}
 </style>
 <section id="pause" class="screen modal" aria-label="Paused"><div class="panel">
   <h2>Paused</h2>
-  <div><b style="font-size:13px">TP camera</b><div class="campanel" id="camPause"></div></div>
+  <div class="setgrid"><div><b style="font-size:13px">Sound</b><div class="campanel" id="sndPause"></div></div>
+  <div><b style="font-size:13px">TP camera</b><div class="campanel" id="camPause"></div></div></div>
   <div class="row"><button class="btn" id="bResume">Resume</button><button class="btn alt bFull">Full screen</button><button class="btn alt" id="bHelp2">How to play</button><button class="btn alt" id="bMute">Sound: on</button></div>
   <div class="row"><button class="btn alt" id="bRestart">Restart match</button><button class="btn red" id="bQuit">Quit to menu</button></div>
+</div></section>
+
+<section id="cloud" class="screen modal" aria-label="Cloud save"><div class="panel" style="display:grid;gap:10px;max-width:520px">
+  <h2>☁ Cloud save</h2>
+  <div id="cloudState" style="font-size:13px;font-weight:800"></div>
+  <small style="opacity:.85">Keep your coins, gear and campaign stars safe, and continue on any phone. Use your email and a PIN you will remember.</small>
+  <label class="onlbl">Email <input id="cloudEmail" type="email" inputmode="email" autocomplete="email" placeholder="you@gmail.com" style="width:220px"></label>
+  <label class="onlbl">PIN <input id="cloudPin" type="password" inputmode="numeric" maxlength="6" placeholder="4–6 digits" style="width:120px"></label>
+  <div class="row"><button class="btn" id="bCloudSave">Save my progress</button><button class="btn alt" id="bCloudLoad">Load my progress</button></div>
+  <div id="cloudMsg" class="onst" aria-live="polite"></div>
+  <div class="row"><button class="btn alt" id="bCloudOff" hidden>Turn off on this phone</button><button class="btn alt" id="bCloudBack">← Back</button></div>
 </div></section>
 
 <section id="online" class="screen" aria-label="Online VS"><div class="wrap">
@@ -546,6 +573,17 @@ body.swipe-mode #joyZone{z-index:2}
       catch (e) { if (e && /popup/.test(e.code || '')) await auth.signInWithRedirect(prov); else throw e; }
     },
     signOut: () => { try { localStorage.removeItem('hcpb-email'); } catch (_) {} return auth.signOut(); },
+  };
+  // cloud save: one record per (email + PIN), stored under a hashed key nobody can guess or list
+  window.plCloud = {
+    async key(email, pin) {
+      const txt = String(email).trim().toLowerCase() + ':' + String(pin).trim() + ':hc-pickleball';
+      const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(txt));
+      return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, '0')).join('');
+    },
+    async ready(email) { if (!auth.currentUser) await window.plAuth.signInEmail(email); },
+    async put(key, data) { await db.ref('saves/' + key).set({ data: JSON.stringify(data), updated: Date.now() }); },
+    async get(key) { const snap = await db.ref('saves/' + key).get(); const v = snap.val(); return v && v.data ? { data: JSON.parse(v.data), updated: v.updated } : null; },
   };
   auth.getRedirectResult().catch(() => {});
   auth.onAuthStateChanged((u) => { W.user = u; W.listeners.forEach((f) => { try { f(u); } catch (e) {} }); });
@@ -962,6 +1000,22 @@ const PL = (() => {
     return ev;
   }
 
+  function serveLanding(from, v) {
+    const b = { x: from.x, y: from.y, z: from.z, vx: v.vx, vy: v.vy, vz: v.vz, curve: 0, bounceMul: 1, skidMul: 1, kickX: 0 };
+    for (let i = 0; i < 600; i++) { const ev = stepBall(b, 1 / 120); if (ev.includes('net')) return null; if (ev.includes('bounce')) return { x: b.x, z: b.z }; }
+    return null;
+  }
+  // does this flight cross the net cleanly and bounce first inside the other side of the court?
+  function landsIn(from, v, curve, side) {
+    const b = { x: from.x, y: from.y, z: from.z, vx: v.vx, vy: v.vy, vz: v.vz, curve: curve || 0, bounceMul: 1, skidMul: 1, kickX: 0 };
+    for (let i = 0; i < 600; i++) {
+      const ev = stepBall(b, 1 / 120);
+      if (ev.includes('net')) return false;
+      if (ev.includes('bounce') || (b.y <= BALL_R + 0.001 && b.vy <= 0)) return Math.sign(b.z) === -side && Math.abs(b.x) <= HALF_W - 0.25 && Math.abs(b.z) <= HALF_L - 0.25;
+    }
+    return false;
+  }
+
   function solveShot(from, tx, tz, T0, minClear) {
     let T = T0, out;
     for (let i = 0; i < 80; i++) {
@@ -1178,13 +1232,22 @@ const PL = (() => {
       const boom = this.shotFlag(p, 'serveBoom', 'serve');
       if (boom) { T *= 0.8; depth = Math.min(depth, 19.5); }
       if (power) T *= 1 - 0.18 * power;
-      const quality = p.ctrl === 'ai' ? pick(this.diff.quality) : (p.focus ? 'perfect' : pick({ perfect: 0.35, good: 0.5, poor: 0.15 }));
+      const skillServe = boom || this.shotFlag(p, 'spinServe', 'serve');
+      let quality = p.ctrl === 'ai' ? pick(this.diff.quality) : (p.focus ? 'perfect' : pick({ perfect: 0.35, good: 0.5, poor: 0.15 }));
+      if (skillServe && quality === 'poor') quality = 'good';
       const qm = { perfect: 0.45, good: 1, poor: 1.9 }[quality];
       const sig = 1.1 * qm * (1.6 - this.rating(p, 'serve', 'serve') / 100);
-      const spinS = this.shotFlag(p, 'spinServe', 'serve');
-      tx += gauss() * sig; const tz = -p.side * (depth + gauss() * sig);
+      const spinS = skillServe && !boom;
+      if (!skillServe) { tx += gauss() * sig; depth += gauss() * sig; }
+      else { tx = half * clamp(Math.abs(tx), 1.6, 8.4); depth = clamp(depth, KITCHEN + 1.6, HALF_L - 1.4); }
+      let tz = -p.side * depth;
       this.ball = { x: p.x + 0.9 * p.side, y: 1.4, z: p.z - p.side * 0.8 };
-      const v = solveShot(this.ball, tx, tz, T, quality === 'poor' ? clear - Math.random() * 1.0 : clear);
+      let v = solveShot(this.ball, tx, tz, T, quality === 'poor' ? clear - Math.random() * 1.0 : clear);
+      if (skillServe) for (let k = 0; k < 6; k++) {
+        const land = serveLanding(this.ball, v);
+        if (land && Math.sign(land.z) === -p.side && Math.abs(land.z) > KITCHEN + 0.3 && Math.abs(land.z) < HALF_L - 0.3 && land.x * half > 0.2 && Math.abs(land.x) < HALF_W - 0.3) break;
+        tx = half * Math.max(2, Math.abs(tx) * 0.85); depth = depth * 0.8 + 15 * 0.2; tz = -p.side * depth; T *= 1.05; v = solveShot(this.ball, tx, tz, T, clear + 0.3 * (k + 1));
+      }
       Object.assign(this.ball, v, { curve: 0, heavy: Math.max(boom ? 0.7 : 0, spinS ? 0.6 : 0, power * 0.4), fx: boom ? 'quake' : spinS ? 'ember' : '', erupt: false, bounceMul: spinS ? 0.7 : 1, skidMul: spinS ? 1.3 : 1, kickX: spinS ? -half * 9 : 0, disguise: spinS, surprise: 0, atp: false });
       this.rally = { active: true, shotCount: 1, lastHitter: i, lastTeam: p.team, bounces: 0, sinceHit: 0, netted: false, lastShot: 'serve' };
       this.state = 'rally';
@@ -1210,6 +1273,9 @@ const PL = (() => {
 
     hit(i, type, aimX, quality, target, power = 0, spin = 0) {
       const p = this.players[i], opp = this.oppOf(p), b = this.ball, r = this.rally;
+      // any shot hit while one of your 3 skills is active is a SKILL SHOT: it always makes contact and always lands in
+      const skillActive = (t) => p.mods.some((m) => m.slot && (m.shots ? (t ? this.okFilter(m, t) : true) : m.until > this.time));
+      if (quality === 'miss' && skillActive()) quality = 'good';
       if (quality === 'miss') {
         if (Math.random() < 0.55) { // whiff: no contact, ball carries on
           p.swing = 0.3; this.emit({ type: 'whiff', who: i }); return;
@@ -1280,10 +1346,13 @@ const PL = (() => {
       const sig = base * qm * fat * (1.6 - skill / 150) * (1 + 0.2 * power);
       if (F('precise') && tgt) precision = 0.1;
       if (F('deadDrop') && soft) { depth = rnd(2.8, 4.4); clear = 0.45; }
+      const skilled = skillActive(type);
+      if (skilled) { precision = 0; if (quality !== 'perfect') quality = 'good'; }
       if (F('mirror') && incoming > 20) T = Math.min(T, Math.max(0.45, Math.hypot(tx - from.x, -p.side * depth - from.z) / (incoming * 0.95)));
       tx += gauss() * sig * 0.8 * precision;
       depth += gauss() * sig * 0.55 * precision;
-      const tz = -p.side * depth;
+      if (skilled) { tx = clamp(tx, -(HALF_W - 1.1), HALF_W - 1.1); depth = clamp(depth, 1.5, HALF_L - 1.3); clear = Math.max(clear, F('atp') ? clear : 0.45); }
+      let tz = -p.side * depth;
       if (power && (type === 'drive' || type === 'smash')) T *= 1 - 0.22 * power;
       if (speedUp) T *= 0.88;
       let minClear = clear;
@@ -1292,6 +1361,7 @@ const PL = (() => {
       else if (quality === 'good') minClear = clear - Math.random() * 0.25;
       if (soft && F('safeSoft')) minClear = Math.max(minClear, 0.45);
       if (F('atp')) minClear = -2.4;
+      if (skilled && !F('atp')) minClear = Math.max(minClear, clear, 0.45);
       // typhoon curve: bend sideways in flight but still land on target
       // sidespin from the hit button: the ball bends that way but still lands on target
       let curve = F('curve') || F('tsinelas') ? (tx > from.x ? -1 : 1) * 16 : (spin ? spin * 14 * (p.side > 0 ? 1 : -1) : 0);
@@ -1304,6 +1374,16 @@ const PL = (() => {
       } else if (curve) { const Tg = Math.max(0.35, T); aimTx = tx - 0.5 * curve * Tg * Tg; }
       let v = solveShot(from, aimTx, tz, Math.max(0.35, T), minClear);
       if (curve && !F('atp')) { const v2 = solveShot(from, tx - 0.5 * curve * v.T * v.T, tz, v.T, minClear); v = v2; }
+      if (skilled) {
+        for (let k = 0; k < 8 && !landsIn(from, v, curve, p.side); k++) {
+          // pull the target toward the middle of their court, lift it over the net, and try again
+          tx *= 0.82; depth = depth * 0.8 + 11 * 0.2; tz = -p.side * depth; minClear = Math.max(minClear, 0.45) + 0.25; T *= 1.05;
+          if (k >= 4) curve = 0;   // a special path that still won't fit becomes a straight, safe version of the shot
+          aimTx = curve ? tx - 0.5 * curve * T * T : tx;
+          v = solveShot(from, aimTx, tz, Math.max(0.35, T), F('atp') && curve ? -2.4 : minClear);
+          if (curve) v = solveShot(from, tx - 0.5 * curve * v.T * v.T, tz, v.T, F('atp') ? -2.4 : minClear);
+        }
+      }
       const heavy0 = F('erne') ? 0.8 : F('atp') ? 0.7 : F('topspin') ? 0.6 : F('erupt') ? 1.0 : F('quake') ? 0.8 : F('tsinelas') ? 0.7 : F('heavy') || F('backhand') ? 0.6 : F('fake') ? 0.45 : F('mirror') || F('counter') ? 0.4 : F('kickUp') || F('moonLob') ? 0.3 : 0;
       const heavy = Math.max(heavy0, (type === 'drive' || type === 'smash') ? power * 0.5 : 0) + Math.abs(spin) * 0.15;
       const skillMod = p.mods.find((m) => m.shots && m.slot && this.okFilter(m, type));
@@ -1316,7 +1396,7 @@ const PL = (() => {
       p.focus = false;
       if (quality === 'perfect') p.energy = Math.min(100, p.energy + (this.hasFlag(p, 'charge') ? 10 : 5));
       this.consumeShotMods(p, type);
-      this.emit({ type: 'hit', who: i, shot: type, quality, volley, skill: skillInfo, tx, tz, power, spin, speedUp, erne: F('erne'), isReturn, resetting });
+      this.emit({ type: 'hit', who: i, shot: type, quality, volley, skill: skillInfo, skilled, tx, tz, power, spin, speedUp, erne: F('erne'), isReturn, resetting });
       this.aiOnBallHit();
     }
 
@@ -1682,45 +1762,252 @@ const defaultSave = () => ({ coins: 0, wins: 0, matches: 0, chars: {}, last: { c
 let save = defaultSave();
 try { const raw = localStorage.getItem(SAVE_KEY); if (raw) save = Object.assign(defaultSave(), JSON.parse(raw)); } catch (e) { /* storage unavailable: play without saving */ }
 if (save.jessie) PLAYABLE.push('jessie');
-const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} };
+const persist = () => { try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} if (window.plCloud && save.cloud && save.cloud.key) cloudSoon(); };
+// web version: progress also backs up to the cloud (email + PIN), a few seconds after each change
+let cloudTimer = 0;
+function cloudSoon() { clearTimeout(cloudTimer); cloudTimer = setTimeout(cloudPush, 4000); }
+async function cloudPush() {
+  if (!window.plCloud || !save.cloud || !save.cloud.key) return false;
+  try { await window.plCloud.ready(save.cloud.email); const { cloud, ...rest } = save; await window.plCloud.put(save.cloud.key, rest); save.cloud.at = Date.now(); try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {} return true; }
+  catch (e) { return false; }
+}
 const charSave = (k) => (save.chars[k] = save.chars[k] || { xp: 0, level: 1, wins: 0, matches: 0 });
 const xpNeed = (lvl) => 100 + (lvl - 1) * 60;
 
 // ================= AUDIO =================
-let actx = null;
+// Everything is synthesized live with Web Audio: no sound files to download.
+// Buses: music + sfx (+ crowd ambience) -> compressor -> speakers. Volumes are saved.
+let actx = null, AB = null;
+if (!save.vol) save.vol = { music: 0.55, sfx: 0.9, ref: true };
 const audio = () => {
   if (save.muted) return null;
-  try { if (!actx) actx = new (window.AudioContext || window.webkitAudioContext)(); if (actx.state === 'suspended') actx.resume(); } catch (e) { return null; }
+  try {
+    if (!actx) {
+      actx = new (window.AudioContext || window.webkitAudioContext)();
+      const comp = actx.createDynamicsCompressor(); comp.threshold.value = -14; comp.ratio.value = 4; comp.connect(actx.destination);
+      const master = actx.createGain(); master.gain.value = 0.9; master.connect(comp);
+      const music = actx.createGain(), sfxB = actx.createGain(), crowd = actx.createGain();
+      music.gain.value = save.vol.music; sfxB.gain.value = save.vol.sfx; crowd.gain.value = 0;
+      // light room reverb for the music
+      const verb = actx.createConvolver(), len = actx.sampleRate * 1.6, ir = actx.createBuffer(2, len, actx.sampleRate);
+      for (let c = 0; c < 2; c++) { const d = ir.getChannelData(c); for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 3); }
+      verb.buffer = ir; const wet = actx.createGain(); wet.gain.value = 0.18; music.connect(verb).connect(wet).connect(master);
+      music.connect(master); sfxB.connect(master); crowd.connect(sfxB);
+      AB = { master, music, sfx: sfxB, crowd };
+      startCrowdBed();
+    }
+    if (actx.state === 'suspended') actx.resume();
+  } catch (e) { return null; }
   return actx;
 };
-function tone(freq, dur, type = 'sine', vol = 0.25, slide = 0) {
+function setVolumes() { if (!AB) return; AB.music.gain.setTargetAtTime(save.muted ? 0 : save.vol.music, actx.currentTime, 0.05); AB.sfx.gain.setTargetAtTime(save.muted ? 0 : save.vol.sfx, actx.currentTime, 0.05); }
+const out = () => (AB ? AB.sfx : actx.destination);
+function tone(freq, dur, type = 'sine', vol = 0.25, slide = 0, when = 0, dest) {
   const a = audio(); if (!a) return;
-  const o = a.createOscillator(), g = a.createGain();
-  o.type = type; o.frequency.setValueAtTime(freq, a.currentTime);
-  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(40, freq + slide), a.currentTime + dur);
-  g.gain.setValueAtTime(vol, a.currentTime); g.gain.exponentialRampToValueAtTime(0.001, a.currentTime + dur);
-  o.connect(g).connect(a.destination); o.start(); o.stop(a.currentTime + dur + 0.02);
+  const t = a.currentTime + when, o = a.createOscillator(), g = a.createGain();
+  o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (slide) o.frequency.exponentialRampToValueAtTime(Math.max(30, freq + slide), t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.006); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(dest || out()); o.start(t); o.stop(t + dur + 0.03);
 }
-function noise(dur, vol = 0.2, freq = 1200, q = 0.8) {
+let noiseBuf = null;
+function nb() { const a = actx; if (!noiseBuf) { const len = a.sampleRate * 2; noiseBuf = a.createBuffer(1, len, a.sampleRate); const d = noiseBuf.getChannelData(0); for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1; } return noiseBuf; }
+function noise(dur, vol = 0.2, freq = 1200, q = 0.8, when = 0, ftype = 'bandpass', sweep = 0, dest) {
   const a = audio(); if (!a) return;
-  const len = Math.floor(a.sampleRate * dur), buf = a.createBuffer(1, len, a.sampleRate), d = buf.getChannelData(0);
-  for (let i = 0; i < len; i++) d[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / len, 1.5);
-  const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
-  f.type = 'bandpass'; f.frequency.value = freq; f.Q.value = q; g.gain.value = vol;
-  s.buffer = buf; s.connect(f).connect(g).connect(a.destination); s.start();
+  const t = a.currentTime + when, s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain();
+  s.buffer = nb(); s.loop = true; f.type = ftype; f.frequency.setValueAtTime(freq, t); f.Q.value = q;
+  if (sweep) f.frequency.exponentialRampToValueAtTime(Math.max(40, freq + sweep), t + dur);
+  g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + Math.min(0.02, dur / 4)); g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  s.connect(f).connect(g).connect(dest || out()); s.start(t, Math.random()); s.stop(t + dur + 0.05);
 }
+// crowd murmur that rises during long rallies and swells on points
+let crowdLevel = 0;
+function startCrowdBed() {
+  const a = actx, s = a.createBufferSource(), f = a.createBiquadFilter(), f2 = a.createBiquadFilter();
+  s.buffer = nb(); s.loop = true; f.type = 'bandpass'; f.frequency.value = 650; f.Q.value = 0.6; f2.type = 'lowpass'; f2.frequency.value = 1800;
+  const lfo = a.createOscillator(), lg = a.createGain(); lfo.frequency.value = 0.23; lg.gain.value = 180; lfo.connect(lg).connect(f.frequency); lfo.start();
+  s.connect(f).connect(f2).connect(AB.crowd); s.start();
+}
+function crowdVol(level) { crowdLevel = level; if (AB) AB.crowd.gain.setTargetAtTime(level * 0.09, actx.currentTime, 0.4); }
+
 const sfx = {
-  hit: (q) => { tone(q === 'perfect' ? 1150 : 900, 0.07, 'triangle', 0.35); noise(0.05, 0.25, 2500, 2); },
-  bounce: () => tone(260, 0.06, 'sine', 0.2, -80),
-  net: () => { noise(0.18, 0.3, 400, 0.6); },
-  cheer: () => noise(1.1, 0.16, 900, 0.4),
-  fault: () => tone(150, 0.25, 'sawtooth', 0.12, -40),
-  skill: () => tone(500, 0.25, 'square', 0.1, 700),
-  boom: () => { noise(0.6, 0.4, 180, 0.7); tone(70, 0.5, 'sine', 0.4, -30); },
-  ult: () => { tone(220, 0.6, 'sawtooth', 0.12, 660); noise(0.8, 0.15, 3000, 0.5); },
-  win: () => [523, 659, 784, 1046].forEach((f, i) => setTimeout(() => tone(f, 0.25, 'triangle', 0.25), i * 120)),
+  // paddle "pok": hollow body + crack; soft for dinks, hard for drives and smashes
+  paddle: (shot, q, power = 0) => {
+    const hard = shot === 'drive' || shot === 'smash' || shot === 'serve' ? 1 : 0, soft = shot === 'dink' || shot === 'drop';
+    const v = (soft ? 0.28 : 0.42 + hard * 0.12 + power * 0.15) * (q === 'poor' ? 0.75 : 1);
+    tone(soft ? 520 : 640 + hard * 140, soft ? 0.06 : 0.08, 'triangle', v, -180);
+    tone(soft ? 1040 : 1350, 0.03, 'sine', v * 0.5);
+    noise(soft ? 0.03 : 0.05, v * (soft ? 0.5 : 0.9), soft ? 1800 : 3200, 1.6);
+    if (q === 'perfect') tone(1760, 0.12, 'sine', 0.08, 0, 0.02);
+    if (shot === 'smash') noise(0.12, 0.25, 900, 0.7, 0.01, 'lowpass');
+  },
+  hit: (q) => sfx.paddle('drive', q),
+  bounce: () => { tone(150, 0.07, 'sine', 0.35, -60); noise(0.025, 0.12, 2200, 2); },
+  net: () => { noise(0.22, 0.32, 380, 0.7, 0, 'lowpass'); tone(110, 0.15, 'triangle', 0.18, -40); },
+  cheer: () => { noise(1.4, 0.28, 900, 0.45, 0, 'bandpass', 500); noise(1.0, 0.12, 2600, 0.8, 0.1); for (let i = 0; i < 4; i++) tone(500 + Math.random() * 500, 0.35, 'sawtooth', 0.025, 220, 0.1 + i * 0.12); },
+  groan: () => { noise(0.9, 0.2, 500, 0.6, 0, 'bandpass', -250); },
+  fault: () => { tone(196, 0.18, 'square', 0.08, -30); tone(147, 0.28, 'square', 0.08, -20, 0.16); },
+  click: () => tone(1200, 0.035, 'square', 0.05),
+  skill: () => { tone(520, 0.18, 'square', 0.07, 620); tone(780, 0.2, 'triangle', 0.08, 900, 0.05); },
+  boom: () => { noise(0.7, 0.45, 160, 0.7, 0, 'lowpass'); tone(60, 0.6, 'sine', 0.5, -25); },
+  ult: () => { tone(220, 0.7, 'sawtooth', 0.1, 660); tone(330, 0.7, 'sawtooth', 0.08, 990, 0.08); noise(0.9, 0.16, 3000, 0.5, 0, 'bandpass', 2000); },
+  win: () => [523, 659, 784, 1046, 1318].forEach((f, i) => tone(f, i === 4 ? 0.6 : 0.22, 'triangle', 0.22, 0, i * 0.11)),
+  lose: () => [392, 349, 311, 262].forEach((f, i) => tone(f, i === 3 ? 0.6 : 0.25, 'triangle', 0.18, 0, i * 0.16)),
+  // a different sound for every kind of skill
+  skillFx: (fx) => {
+    const S = {
+      wind: () => noise(0.7, 0.3, 500, 1.2, 0, 'bandpass', 2400), breeze: () => noise(0.8, 0.22, 900, 1.5, 0, 'bandpass', 1600),
+      typhoon: () => { noise(1.0, 0.35, 300, 1.1, 0, 'bandpass', 1800); noise(1.0, 0.2, 2200, 2, 0.15, 'bandpass', -1500); },
+      fire: () => { noise(0.6, 0.35, 1400, 0.6, 0, 'highpass'); for (let i = 0; i < 6; i++) noise(0.03, 0.25, 4000, 2, i * 0.07); tone(200, 0.5, 'sawtooth', 0.08, 300); },
+      ember: () => { for (let i = 0; i < 8; i++) noise(0.025, 0.2, 3500, 3, i * 0.05); tone(300, 0.4, 'triangle', 0.1, 400); },
+      volcano: () => { sfx.boom(); noise(1.0, 0.25, 600, 0.6, 0.2, 'lowpass', 900); },
+      quake: () => { tone(48, 0.9, 'sine', 0.55, -10); noise(0.9, 0.35, 120, 0.8, 0, 'lowpass'); },
+      stone: () => { tone(90, 0.3, 'square', 0.2, -30); noise(0.2, 0.3, 700, 1, 0.02); }, iron: () => { tone(320, 0.6, 'square', 0.1, -40); tone(1280, 0.4, 'sine', 0.08); },
+      lightning: () => { tone(1800, 0.25, 'sawtooth', 0.18, -1700); noise(0.4, 0.35, 5000, 0.4, 0.02, 'highpass'); tone(55, 0.5, 'sine', 0.35, -10, 0.05); },
+      spark: () => { tone(2400, 0.15, 'square', 0.08, -1800); noise(0.15, 0.2, 6000, 1, 0, 'highpass'); },
+      laser: () => tone(2200, 0.35, 'sawtooth', 0.14, -1900), snipe: () => { tone(2600, 0.08, 'square', 0.12); tone(1300, 0.25, 'sine', 0.12, -600, 0.05); },
+      grid: () => [880, 1320, 1760].forEach((f, i) => tone(f, 0.1, 'square', 0.07, 0, i * 0.06)),
+      chess: () => [440, 554, 659, 880].forEach((f, i) => tone(f, 0.18, 'triangle', 0.1, 0, i * 0.08)),
+      mirror: () => { tone(1568, 0.6, 'sine', 0.1, 0); tone(2093, 0.6, 'sine', 0.08, 0, 0.06); tone(2637, 0.5, 'sine', 0.06, 0, 0.12); },
+      shadow: () => { tone(110, 0.8, 'sawtooth', 0.1, 60); noise(0.8, 0.2, 400, 2, 0, 'bandpass', -300); },
+      ink: () => { noise(0.4, 0.25, 600, 3, 0, 'bandpass', -400); tone(180, 0.35, 'triangle', 0.12, -80); },
+      petal: () => [1046, 1318, 1568, 2093].forEach((f, i) => tone(f, 0.35, 'sine', 0.07, 0, i * 0.07)),
+      blossom: () => [784, 988, 1175, 1568].forEach((f, i) => tone(f, 0.4, 'sine', 0.08, 0, i * 0.08)),
+      gold: () => { [1318, 1568, 2093].forEach((f, i) => tone(f, 0.3, 'triangle', 0.09, 0, i * 0.05)); noise(0.5, 0.12, 7000, 1, 0, 'highpass'); },
+      crown: () => { [523, 659, 784, 1046].forEach((f, i) => tone(f, 0.5, 'sawtooth', 0.06, 0, i * 0.04)); tone(65, 0.7, 'sine', 0.3); },
+      nanay: () => { tone(330, 0.15, 'square', 0.1, 220); tone(262, 0.25, 'square', 0.1, -60, 0.14); noise(0.12, 0.3, 2000, 1, 0.3); },
+    };
+    (S[fx] || sfx.skill)();
+  },
 };
-const buzz = (ms) => { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+const buzz = (ms) => { try { if (save.vol && save.vol.vib === false) return; navigator.vibrate && navigator.vibrate(ms); } catch (e) {} };
+
+// referee calls the score (device voice), short calls only
+const REF = { last: '' };
+function refSay(text) {
+  if (save.muted || !save.vol.ref || !window.speechSynthesis || !text || REF.last === text) return;
+  REF.last = text; setTimeout(() => { if (REF.last === text) REF.last = ''; }, 1500);
+  try { const u = new SpeechSynthesisUtterance(text); u.rate = 1.05; u.pitch = 0.95; u.volume = Math.min(1, save.vol.sfx + 0.1); u.lang = 'en-US'; speechSynthesis.cancel(); speechSynthesis.speak(u); } catch (e) {}
+}
+
+// ================= MUSIC: one theme per court, harder versions for bosses, a finale for Jessie =================
+const NOTE = (m) => 440 * Math.pow(2, (m - 69) / 12);
+const SCALES = { major: [0, 2, 4, 5, 7, 9, 11], minor: [0, 2, 3, 5, 7, 8, 10], dorian: [0, 2, 3, 5, 7, 9, 10], mixo: [0, 2, 4, 5, 7, 9, 10], penta: [0, 2, 4, 7, 9], hminor: [0, 2, 3, 5, 7, 8, 11] };
+// lead: 'pluck' | 'steel' | 'bell' | 'brass' | 'synth' | 'gong'; drums: 16-step strings (k = kick, s = snare/clap, h = hat, t = tom, x = shaker)
+const MTHEMES = {
+  menu: { bpm: 104, root: 60, scale: 'major', prog: [0, 5, 3, 4], lead: 'pluck', pad: true, k: 'x...x...x...x...', s: '....s.......s...', h: '..h...h...h...h.', seed: 3 },
+  manila: { bpm: 112, root: 57, scale: 'mixo', prog: [0, 6, 3, 4], lead: 'synth', k: 'x..x..x...x..x..', s: '....s.......s...', h: 'hhhhhhhhhhhhhhhh', seed: 11, funk: true },
+  cebu: { bpm: 120, root: 55, scale: 'penta', prog: [0, 3, 4, 0], lead: 'brass', k: 'x...x.x.x...x.x.', s: '....s..s....s...', t: 't.t...t.t.t...t.', h: '..h...h...h...h.', seed: 23 },
+  baguio: { bpm: 92, root: 62, scale: 'major', prog: [0, 4, 5, 3], lead: 'pluck', pad: true, k: 'x.......x.......', s: '........s.......', h: '..h...h...h...h.', seed: 31, arp: true },
+  vigan: { bpm: 96, root: 57, scale: 'dorian', prog: [0, 3, 0, 4], lead: 'pluck', pad: true, k: 'x.....x.x.......', s: '....s.......s...', h: 'h.h.h.h.h.h.h.h.', seed: 41, arp: true },
+  iloilo: { bpm: 124, root: 58, scale: 'mixo', prog: [0, 3, 4, 3], lead: 'brass', k: 'x..x..x.x..x..x.', s: '....s.......s.s.', t: '..t...t...t.t...', h: 'hhhhhhhhhhhhhhhh', seed: 53 },
+  boracay: { bpm: 104, root: 60, scale: 'major', prog: [0, 3, 4, 0], lead: 'steel', pad: true, k: 'x...x...x...x...', s: '......s.......s.', x: 'x.xxx.xxx.xxx.xx', seed: 61 },
+  leyte: { bpm: 110, root: 52, scale: 'minor', prog: [0, 5, 3, 6], lead: 'synth', pad: true, k: 'x...x..xx...x...', s: '....s.......s...', h: 'h.hhh.hhh.hhh.hh', seed: 71 },
+  davao: { bpm: 116, root: 57, scale: 'penta', prog: [0, 2, 3, 0], lead: 'gong', k: 'x..x..x.x..x..x.', s: '....s.......s...', t: 't.......t..t....', x: 'x.x.x.x.x.x.x.x.', seed: 83 },
+  palawan: { bpm: 90, root: 62, scale: 'penta', prog: [0, 4, 3, 4], lead: 'bell', pad: true, k: 'x.......x..x....', s: '........s.......', x: '..x...x...x...x.', seed: 97, arp: true },
+  finals: { bpm: 128, root: 50, scale: 'minor', prog: [0, 5, 2, 6], lead: 'brass', pad: true, k: 'x...x...x...x...', s: '....s.......s...', h: 'hhhhhhhhhhhhhhhh', t: '............tttt', seed: 101 },
+  mandaue: { bpm: 118, root: 64, scale: 'major', prog: [0, 4, 5, 3], lead: 'synth', pad: true, k: 'x...x...x...x...', s: '....s.......s...', h: '.hhh.hhh.hhh.hhh', seed: 113, funk: true },
+  finale: { bpm: 140, root: 50, scale: 'hminor', prog: [0, 5, 3, 4], lead: 'brass', pad: true, k: 'x.x.x...x.x.x.x.', s: '....s.......s..s', h: 'hhhhhhhhhhhhhhhh', t: 't.t.t.t.....tttt', seed: 127, choir: true },
+};
+// a boss turns its court's theme darker, faster and heavier
+function bossTheme(id) { const b = MTHEMES[id] || MTHEMES.manila; return { ...b, bpm: b.bpm + 12, scale: b.scale === 'major' || b.scale === 'mixo' ? 'minor' : b.scale === 'penta' ? 'hminor' : b.scale, k: 'x.x.x...x.x.x...', t: (b.t || '................').slice(0, 12) + 'tttt', h: 'hhhhhhhhhhhhhhhh', lead: b.lead === 'pluck' || b.lead === 'bell' ? 'synth' : b.lead, pad: true, dist: true, seed: b.seed + 7 }; }
+const MUS = { theme: null, id: '', step: 0, next: 0, timer: null, bus: null, motif: null, intense: 0 };
+function rng(seed) { let s = seed * 9301 + 49297; return () => ((s = (s * 9301 + 49297) % 233280) / 233280); }
+function makeMotif(th) {
+  const r = rng(th.seed), sc = SCALES[th.scale], m = [];
+  // 2 bars of 16 steps; the second answers the first
+  for (let i = 0; i < 32; i++) {
+    const strong = i % 4 === 0, play = strong ? r() < 0.85 : r() < (th.arp ? 0.75 : 0.35);
+    m.push(play ? { d: Math.floor(r() * sc.length) + (r() < 0.25 ? sc.length : 0), len: strong && r() < 0.5 ? 2 : 1 } : null);
+  }
+  for (let i = 16; i < 32; i++) if (m[i - 16] && r() < 0.5) m[i] = { ...m[i - 16], d: m[i - 16].d + (r() < 0.5 ? 1 : -1) };
+  return m;
+}
+function inst(kind, f, t, dur, vol, dest, dist) {
+  const a = actx, g = a.createGain(); g.connect(dest);
+  const env = (atk, dec) => { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + atk); g.gain.exponentialRampToValueAtTime(0.0001, t + dec); };
+  const osc = (type, freq, det = 0) => { const o = a.createOscillator(); o.type = type; o.frequency.value = freq; o.detune.value = det; return o; };
+  let nodes = [], into = g;
+  if (dist) { const ws = a.createWaveShaper(), c = new Float32Array(256); for (let i = 0; i < 256; i++) { const x = i / 128 - 1; c[i] = Math.tanh(2.5 * x); } ws.curve = c; ws.connect(g); into = ws; }
+  if (kind === 'pluck') { env(0.004, dur * 0.9 + 0.15); const o = osc('triangle', f), lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 6, t); lp.frequency.exponentialRampToValueAtTime(f * 1.2, t + 0.25); o.connect(lp).connect(into); nodes.push(o); }
+  else if (kind === 'steel') { env(0.003, 0.55); nodes.push(osc('sine', f), osc('sine', f * 2.01), osc('sine', f * 3.02)); const mix = a.createGain(); mix.gain.value = 0.6; nodes.forEach((o) => o.connect(mix)); mix.connect(into); }
+  else if (kind === 'bell') { env(0.003, 1.2); nodes.push(osc('sine', f), osc('sine', f * 2.76)); nodes.forEach((o) => o.connect(into)); }
+  else if (kind === 'gong') { env(0.004, 0.7); const o = osc('square', f), bp = a.createBiquadFilter(); bp.type = 'bandpass'; bp.frequency.value = f * 2; bp.Q.value = 3; o.connect(bp).connect(into); nodes.push(o, osc('sine', f * 0.5)); nodes[1].connect(into); }
+  else if (kind === 'brass') { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.04); g.gain.setValueAtTime(vol, t + dur * 0.8); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.08); const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.setValueAtTime(f * 1.5, t); lp.frequency.linearRampToValueAtTime(f * 5, t + 0.08); nodes.push(osc('sawtooth', f, -7), osc('sawtooth', f, 7)); nodes.forEach((o) => o.connect(lp)); lp.connect(into); }
+  else if (kind === 'pad') { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(vol, t + 0.3); g.gain.setValueAtTime(vol, t + dur - 0.2); g.gain.exponentialRampToValueAtTime(0.0001, t + dur + 0.3); const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1400; nodes.push(osc('sawtooth', f, -9), osc('sawtooth', f, 9)); nodes.forEach((o) => o.connect(lp)); lp.connect(into); }
+  else if (kind === 'bass') { env(0.006, dur * 0.95); const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = dist ? 900 : 500; const o = osc(dist ? 'sawtooth' : 'triangle', f); o.connect(lp).connect(into); nodes.push(o); }
+  else { env(0.006, dur * 0.9 + 0.05); const lp = a.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = f * 4; nodes.push(osc('square', f, -5), osc('sawtooth', f, 5)); nodes.forEach((o) => o.connect(lp)); lp.connect(into); }
+  nodes.forEach((o) => { o.start(t); o.stop(t + dur + 1.3); });
+}
+function drum(kind, t, dest, heavy) {
+  const a = actx;
+  if (kind === 'k') { const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(heavy ? 130 : 110, t); o.frequency.exponentialRampToValueAtTime(42, t + 0.12); g.gain.setValueAtTime(heavy ? 0.9 : 0.7, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.28); o.connect(g).connect(dest); o.start(t); o.stop(t + 0.3); }
+  else if (kind === 'th') { const o = a.createOscillator(), g = a.createGain(); o.frequency.setValueAtTime(190, t); o.frequency.exponentialRampToValueAtTime(90, t + 0.18); g.gain.setValueAtTime(0.45, t); g.gain.exponentialRampToValueAtTime(0.001, t + 0.25); o.connect(g).connect(dest); o.start(t); o.stop(t + 0.3); }
+  else {
+    const s = a.createBufferSource(), f = a.createBiquadFilter(), g = a.createGain(); s.buffer = nb();
+    const P = { s: ['bandpass', 1800, 0.35, 0.16], h: ['highpass', 7500, 0.12, 0.04], x: ['highpass', 5000, 0.1, 0.06] }[kind];
+    f.type = P[0]; f.frequency.value = P[1]; g.gain.setValueAtTime(P[2], t); g.gain.exponentialRampToValueAtTime(0.001, t + P[3]);
+    s.connect(f).connect(g).connect(dest); s.start(t, Math.random()); s.stop(t + P[3] + 0.02);
+  }
+}
+function musicTick() {
+  if (!actx || !MUS.theme) return;
+  const th = MUS.theme, sp = 60 / th.bpm / 4, sc = SCALES[th.scale];
+  while (MUS.next < actx.currentTime + 0.15) {
+    const t = MUS.next, st = MUS.step % 16, bar = Math.floor(MUS.step / 16), chord = th.prog[bar % th.prog.length];
+    const deg = (d) => th.root + 12 * Math.floor(d / sc.length) + sc[((d % sc.length) + sc.length) % sc.length];
+    const dest = MUS.bus, heavy = !!th.dist;
+    if (th.k[st] === 'x') drum('k', t, dest, heavy);
+    if (th.s[st] === 's') drum('s', t, dest);
+    if (th.h && th.h[st] === 'h' && (MUS.intense || st % 2 === 0 || th.bpm > 115)) drum('h', t, dest);
+    if (th.x && th.x[st] === 'x') drum('x', t, dest);
+    if (th.t && th.t[st] === 't') drum('th', t, dest);
+    if (MUS.intense && st % 2 === 1) drum('h', t, dest);
+    // bass: root on the beat, funkier lines on some themes
+    if (st % 4 === 0 || (th.funk && (st === 3 || st === 11 || st === 14))) inst('bass', NOTE(deg(chord) - 24 + (th.funk && st === 14 ? 7 : 0)), t, sp * (st % 4 === 0 ? 2 : 1), 0.22, dest, heavy);
+    // pad chord once a bar
+    if (th.pad && st === 0) [0, 2, 4].forEach((iv) => inst('pad', NOTE(deg(chord + iv) - 12), t, sp * 16, th.choir ? 0.05 : 0.035, dest));
+    // lead melody over the chord
+    const n = MUS.motif[MUS.step % 32];
+    if (n && !(bar % 8 === 7 && st > 8)) inst(th.lead, NOTE(deg(chord + n.d) + (th.lead === 'bell' || th.lead === 'steel' ? 12 : 0)), t, sp * n.len, th.lead === 'brass' ? 0.07 : 0.09, dest, th.dist && th.lead === 'synth');
+    MUS.next += sp * (th.swing && st % 2 === 0 ? 1.15 : th.swing ? 0.85 : 1); MUS.step++;
+  }
+}
+const music = {
+  play(id, boss) {
+    const key = id + (boss ? ':boss' : '');
+    if (MUS.id === key) return;
+    const a = audio(); if (!a) { MUS.id = ''; return; }
+    if (MUS.bus) { const old = MUS.bus; old.gain.setTargetAtTime(0.0001, a.currentTime, 0.25); setTimeout(() => old.disconnect(), 1500); }
+    MUS.id = key; MUS.theme = id === 'finale' ? MTHEMES.finale : boss ? bossTheme(id) : (MTHEMES[id] || MTHEMES.manila);
+    MUS.motif = makeMotif(MUS.theme); MUS.step = 0; MUS.next = a.currentTime + 0.25; MUS.intense = 0;
+    MUS.bus = a.createGain(); MUS.bus.gain.setValueAtTime(0.0001, a.currentTime); MUS.bus.gain.exponentialRampToValueAtTime(0.8, a.currentTime + 1.2); MUS.bus.connect(AB.music);
+    if (!MUS.timer) MUS.timer = setInterval(musicTick, 40);
+  },
+  stop() { if (MUS.bus && actx) { const old = MUS.bus; old.gain.setTargetAtTime(0.0001, actx.currentTime, 0.2); setTimeout(() => old.disconnect(), 1200); } MUS.bus = null; MUS.theme = null; MUS.id = ''; },
+  intense(on) { MUS.intense = on ? 1 : 0; },
+};
+// the right music for a match: the court's theme, its boss version, or Jessie's finale
+function matchMusic(opts, g) {
+  const keys = g ? g.players.map((q) => q.key) : [opts.opp];
+  if (keys.includes('jessie')) return music.play('finale');
+  const boss = g && g.players.some((q) => q.team !== g.players[me].team && ['Boss', 'Champion'].includes(CHARACTERS[q.key].archetype));
+  music.play(opts.court || 'manila', boss);
+}
+// sound settings panel (pause menu and title screen)
+function soundPanel(el) {
+  el.innerHTML = '';
+  const row = (label, key, isBool) => {
+    const r = document.createElement('label'); r.className = 'camrow';
+    r.innerHTML = isBool ? `<span></span><input type="checkbox" style="justify-self:start;width:22px;height:22px"><b></b>` : `<span></span><input type="range" min="0" max="1" step="0.05"><b></b>`;
+    r.querySelector('span').textContent = label; const inp = r.querySelector('input'), b = r.querySelector('b');
+    if (isBool) { inp.checked = save.vol[key] !== false; b.textContent = inp.checked ? 'on' : 'off'; inp.onchange = () => { save.vol[key] = inp.checked; b.textContent = inp.checked ? 'on' : 'off'; persist(); if (key === 'vib' && inp.checked) buzz(30); }; }
+    else { inp.value = save.vol[key]; b.textContent = Math.round(save.vol[key] * 100) + '%'; inp.oninput = () => { save.vol[key] = +inp.value; b.textContent = Math.round(save.vol[key] * 100) + '%'; persist(); setVolumes(); }; inp.onchange = () => { if (key === 'sfx') sfx.paddle('drive', 'perfect'); }; }
+    inp.setAttribute('aria-label', label); el.appendChild(r);
+  };
+  row('Music', 'music'); row('Effects', 'sfx'); row('Referee voice', 'ref', true); row('Vibration', 'vib', true);
+}
+
 
 // ================= THREE SCENE =================
 const canvas = $('gl');
@@ -2848,12 +3135,13 @@ function startMatch(opts) {
     game = new Game({ keys: opts.keys, ctrls: opts.ctrls, bonuses: opts.bonuses, doubles: opts.format === '2v2', difficulty: opts.diff || 'intermediate', diffObj: opts.diffObj, target: opts.len, autoMove: swipe, firstServer: opts.firstServer });
     if (opts.nicks) game.players.forEach((q, i) => { if (opts.nicks[i]) q.nick = String(opts.nicks[i]).slice(0, 14); });
   } else {
-    game = new Game({ p1: opts.char, p2: oppKey, c1: 'human', c2: 'ai', difficulty: opts.diff, diffObj: opts.diffObj, target: opts.len, autoMove: swipe, bonus1: bonusOf(opts.char).stats });
+    game = new Game({ p1: opts.char, p2: oppKey, c1: 'human', c2: 'ai', difficulty: opts.diff, diffObj: opts.diffObj, target: opts.len, autoMove: swipe, bonus1: bonusOf(opts.char).stats, firstServer: opts.firstServer });
   }
   resize();
   meshes = game.players.map((p, i) => { const mine = i === me || (opts.gearFor && opts.gearFor.includes(i)); const m = makeChar(p.key, mine && loadOf(p.key) ? gearLook(loadOf(p.key)) : null); scene.add(m); return m; });
   $('nm0').textContent = teamName(0) + (myTeam() === 0 && opts.online ? ' (you)' : '');
   $('nm1').textContent = teamName(1) + (myTeam() === 1 && opts.online ? ' (you)' : '');
+  matchMusic(opts, game); crowdVol(0.3); music.intense(false);
   $('hudName') && ($('hudName').textContent = CHARACTERS[game.players[me].key].name);
   showScreen(null); $('hud').classList.add('on');
   buildSkillButtons(); joyHome();
@@ -3045,7 +3333,7 @@ function refreshSkillButtons() {
 function trySkill(id) {
   if (!game || paused) return;
   audio();
-  if (sendSkill(id)) { if (id === 's3') { sfx.ult(); buzz(60); } else { sfx.skill(); buzz(20); } }
+  if (sendSkill(id)) { if (id === 's3') { sfx.ult(); buzz(60); } else buzz(20); }
 }
 function tryShot(type) {
   if (!game || paused || !running) return;
@@ -3203,7 +3491,9 @@ function handleEvents() {
   for (const e of game.drainEvents()) {
     switch (e.type) {
       case 'hit':
-        sfx.hit(e.quality);
+        tutEvent(e);
+        sfx.paddle(e.shot, e.quality, e.power || 0);
+        crowdVol(0.35 + Math.min(0.65, (game.rally.shotCount || 0) / 16));
         if (e.who === me) {
           buzz(15);
           if (e.erne) pop('ERNE!', '#fcd116'); else if (e.speedUp) pop('SPEED-UP!', '#ff8c42'); else if (e.resetting && e.quality !== 'poor') pop('RESET!', '#7fd1ff'); else if (e.quality === 'perfect') pop('PERFECT!', '#fcd116'); else if (e.quality === 'good') pop('GOOD', '#a6ffcb'); else pop('POOR', '#ff9aa8');
@@ -3217,12 +3507,18 @@ function handleEvents() {
       case 'bounce': sfx.bounce(); landPred = null; if (e.erupt) { impactFx(e); sfx.boom(); } break;
       case 'net': sfx.net(); break;
       case 'skill':
+        tutEvent(e);
+        if (e.fx) sfx.skillFx(e.fx);
         if (e.slot === 's1' || e.slot === 's2' || e.slot === 's3') skillActivated(e);
         else if (e.who === me) pop(e.name + '!', '#fcd116');
         break;
       case 'point': {
+        tutEvent(e);
         const iWon = e.winner === myTeam();
-        if (iWon) { sfx.cheer(); crowdJump.t = 1.6; } else sfx.fault();
+        if (iWon) { sfx.cheer(); crowdJump.t = 1.6; } else { sfx.groan(); sfx.fault(); }
+        crowdVol(0.3);
+        refSay(/Out of bounds/.test(e.reason) ? 'Out!' : /net/i.test(e.reason) ? 'Net!' : /Kitchen|Foot fault/.test(e.reason) ? 'Kitchen fault!' : /Serve fault/.test(e.reason) ? 'Fault!' : /Two-bounce/.test(e.reason) ? 'Two bounce fault!' : '');
+        { const t = game.target || 11, mp = game.score.some((v, k) => v >= t - 1 && v >= game.score[1 - k]); music.intense(mp); }
         meshes.forEach((m, i) => (m.userData.react = { type: game.players[i].team === e.winner ? 'win' : 'lose', t: 1.5 }));
         const who = e.faulter === myTeam() ? (game.doubles ? 'Your team' : 'You') : oppName();
         let head;
@@ -3235,7 +3531,7 @@ function handleEvents() {
         landPred = null;
         break;
       }
-      case 'serveReady': updateScore(); serveMessage(); break;
+      case 'serveReady': updateScore(); serveMessage(); setTimeout(() => game && refSay(game.callText().split('-').map((n) => (n === '0' ? 'zero' : n)).join(', ')), 700); break;
       case 'over': meshes.forEach((m, i) => (m.userData.react = { type: game.players[i].team === e.winner ? 'win' : 'lose', t: 4 })); endMatch(e.winner); break;
     }
   }
@@ -3261,7 +3557,9 @@ function endMatch(winner) {
   const camp = matchOpts.mode === 'campaign';
   $('bNext').hidden = !(camp && won && matchOpts.stage < 100); $('bMap').hidden = !camp; $('bChange').hidden = camp;
   $('bAgain').textContent = camp ? (won ? 'Replay stage' : 'Retry stage') : 'Rematch';
-  if (won) sfx.win();
+  music.stop(); crowdVol(0);
+  if (won) sfx.win(); else sfx.lose();
+  setTimeout(() => { if (!running) music.play('menu'); }, 2600);
   $('resTitle').textContent = won ? 'Victory!' : 'Defeat';
   $('resScore').textContent = `${teamName(myTeam())} ${game.score[myTeam()]} – ${game.score[1 - myTeam()]} ${oppName()}`;
   $('bAgain').hidden = !!(matchOpts.online && matchOpts.online.role === 'guest');
@@ -3491,9 +3789,100 @@ function campaignResult(won) {
   return out;
 }
 
+
+// ================= TUTORIAL: a guided practice match =================
+const TUT = { on: false, i: 0, n: 0, box: null };
+const TUT_STEPS = [
+  { t: 'Welcome! Auto-run moves your player for you. Tap HIT to serve the ball.', ok: (e) => e.type === 'hit' && e.who === me && e.shot === 'serve' },
+  { t: 'Two-bounce rule: the return must bounce once on your side before you hit it. When the ball comes, tap HIT.', ok: (e) => e.type === 'hit' && e.who === me && e.shot !== 'serve' },
+  { t: 'Power shot: press and HOLD HIT to charge, then let go. The ring around the button shows the power.', ok: (e) => e.type === 'hit' && e.who === me && (e.power || 0) > 0.35 },
+  { t: 'Soft and high shots: while holding HIT, drag DOWN for a soft dink, or drag UP for a lob over their head.', ok: (e) => e.type === 'hit' && e.who === me && ['dink', 'drop', 'lob'].includes(e.shot) && e.shot !== 'serve' },
+  { t: 'Spin: while holding HIT, drag LEFT or RIGHT. The ball curves that way and is hard to read.', ok: (e) => e.type === 'hit' && e.who === me && Math.abs(e.spin || 0) > 0.2 },
+  { t: 'Skills: every player has 3 unique skills. Your energy is full, so tap a glowing skill button. Skill shots always land in!', enter: () => { game.players[me].energy = 100; }, ok: (e) => e.type === 'skill' && e.who === me },
+  { t: 'Kitchen rule: the zone next to the net is the kitchen. You may not volley (hit before the bounce) while standing in it. Play out this rally to finish!', enter: () => { TUT.n = 0; }, ok: (e) => e.type === 'point' || (e.type === 'hit' && e.who === me && ++TUT.n >= 3) },
+];
+function tutShow() {
+  const st = TUT_STEPS[TUT.i], box = $('tut');
+  box.hidden = false; box.classList.remove('done');
+  if (!st) {
+    box.innerHTML = `<div class="tstep">TUTORIAL COMPLETE</div><div class="ttxt">You're ready, champ! Start the Campaign or challenge friends in Online VS.</div><div class="row"><button class="btn" id="bTutCamp">▶ Campaign</button><button class="btn alt" id="bTutMore">Keep practicing</button><button class="btn alt" id="bTutMenu">Menu</button></div>`;
+    void box.offsetWidth; box.classList.add('done'); sfx.win();
+    save.tutDone = true; save.coins += save.tutPaid ? 0 : 200; save.tutPaid = true; persist();
+    $('bTutCamp').onclick = () => { tutEnd(); toMenu(); $('bCamp').click(); };
+    $('bTutMore').onclick = () => { box.hidden = true; };
+    $('bTutMenu').onclick = () => { tutEnd(); toMenu(); };
+    return;
+  }
+  box.innerHTML = `<div class="tstep">TUTORIAL · STEP ${TUT.i + 1} OF ${TUT_STEPS.length}</div><div class="ttxt"></div><div class="row"><button class="btn alt" id="bTutSkip">Skip tutorial</button></div>`;
+  box.querySelector('.ttxt').textContent = st.t;
+  $('bTutSkip').onclick = () => { save.tutDone = true; persist(); tutEnd(); toMenu(); };
+  if (st.enter) st.enter();
+}
+function tutEvent(e) {
+  if (!TUT.on) return;
+  const st = TUT_STEPS[TUT.i];
+  if (st && st.ok(e)) { TUT.i++; sfx.skill(); buzz(25); pop(TUT.i < TUT_STEPS.length ? 'NICE!' : 'DONE!', '#a6ffcb'); setTimeout(tutShow, 650); }
+}
+function tutEnd() { TUT.on = false; $('tut').hidden = true; document.body.classList.remove('tutorial'); }
+function startTutorial() {
+  audio();
+  TUT.on = true; TUT.i = 0;
+  // a friendly practice partner who keeps the ball in play
+  const easy = { label: 'Practice', statMul: 0.72, react: 0.42, quality: { perfect: 0.5, good: 0.48, poor: 0.02 }, letGo: 0, net: 0.15, skill: 0 };
+  goLandscape();
+  startMatch({ mode: 'tutorial', char: sel.char || 'jessa', opp: 'rhod', court: 'manila', diff: 'beginner', diffObj: easy, len: 99, controls: 'swipe', firstServer: 0 });
+  document.body.classList.add('tutorial');
+  tutShow();
+}
+$('bTut').addEventListener('click', startTutorial);
+if (!save.tutDone) { $('bTut').classList.add('pulse'); $('bTut').textContent = '🎓 Tutorial (new!)'; }
+
+
+// ================= CLOUD SAVE (web version) =================
+function cloudSay(t) { $('cloudMsg').textContent = t; }
+function openCloud() {
+  if (!window.plCloud) return;
+  $('cloudEmail').value = (save.cloud && save.cloud.email) || (window.plAuth && window.plAuth.email && window.plAuth.email()) || '';
+  $('cloudPin').value = '';
+  const c = save.cloud;
+  $('cloudState').textContent = c && c.key ? `Cloud save is ON for ${c.email}. Your progress backs up automatically${c.at ? ' (last backup ' + new Date(c.at).toLocaleString() + ')' : ''}.` : 'Cloud save is OFF. Your progress is only on this phone.';
+  $('bCloudOff').hidden = !(c && c.key);
+  cloudSay(''); showScreen('cloud');
+}
+async function cloudCreds() {
+  const email = $('cloudEmail').value.trim().toLowerCase(), pin = $('cloudPin').value.trim();
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { cloudSay('Please type a valid email.'); return null; }
+  if (!/^\d{4,6}$/.test(pin)) { cloudSay('Choose a 4 to 6 digit PIN. You will need it on your other phone.'); return null; }
+  cloudSay('Connecting…');
+  try { await window.plCloud.ready(email); } catch (e) { cloudSay('Could not connect. Check your internet and try again.'); return null; }
+  return { email, key: await window.plCloud.key(email, pin) };
+}
+$('bCloudSave').addEventListener('click', async () => {
+  const cr = await cloudCreds(); if (!cr) return;
+  save.cloud = { email: cr.email, key: cr.key, at: 0 };
+  const okSave = await cloudPush(); if (okSave) { $('cloudState').textContent = `Cloud save is ON for ${cr.email}. Your progress backs up automatically.`; $('bCloudOff').hidden = false; }
+  cloudSay(okSave ? 'Saved! Cloud save is on. On another phone, open Cloud save and tap "Load my progress" with the same email and PIN.' : 'Could not save. Check your internet and try again.');
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+});
+$('bCloudLoad').addEventListener('click', async () => {
+  const cr = await cloudCreds(); if (!cr) return;
+  let rec = null; try { rec = await window.plCloud.get(cr.key); } catch (e) { cloudSay('Could not reach the cloud. Try again.'); return; }
+  if (!rec) { cloudSay('No save found for that email and PIN. Check them, or tap "Save my progress" to start one.'); return; }
+  const d = rec.data, stars = (x) => Object.values((x.campaign && x.campaign.stars) || {}).reduce((a, b) => a + b, 0);
+  if (!confirm(`Load cloud progress from ${new Date(rec.updated).toLocaleString()}?\nCloud: ${d.coins || 0} coins, ${stars(d)} stars\nThis phone: ${save.coins} coins, ${stars(save)} stars\nThis phone's progress will be replaced.`)) { cloudSay('Nothing changed.'); return; }
+  save = Object.assign(defaultSave(), d, { cloud: { email: cr.email, key: cr.key, at: Date.now() } });
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(save)); } catch (e) {}
+  cloudSay('Loaded! Restarting the game…'); setTimeout(() => location.reload(), 900);
+});
+$('bCloudOff').addEventListener('click', () => { delete save.cloud; persist(); openCloud(); cloudSay('Cloud save turned off on this phone. Your cloud copy is kept.'); });
+$('bCloudBack').addEventListener('click', () => { renderWallet(); showScreen('title'); });
+$('bCloud').addEventListener('click', openCloud);
+if (window.plCloud) $('bCloud').hidden = false;
+
 // ================= MENUS =================
 function showScreen(id) {
   for (const s of document.querySelectorAll('.screen')) s.classList.toggle('on', s.id === id);
+  if (!running && ['title', 'select', 'campaign', 'gear', 'online'].includes(id)) { music.play('menu'); crowdVol(0); }
 }
 function renderWallet() {
   const lv = PLAYABLE.map((k) => charSave(k).level).reduce((a, b) => Math.max(a, b), 1);
@@ -3567,7 +3956,7 @@ function renderSelect() {
   $('vsLine').textContent = sel.format === '2v2'
     ? `${CHARACTERS[sel.char].name} & ${CHARACTERS[sel.partner].name} vs ${CHARACTERS[sel.opp].name} & a random partner · ${COURT_NAME[sel.court] || 'Manila'} court · ${DIFFICULTY[sel.diff].label}`
     : `${CHARACTERS[sel.char].name} vs ${CHARACTERS[sel.opp].name} · ${COURT_NAME[sel.court] || 'Manila'} court · ${DIFFICULTY[sel.diff].label}`;
-  camPanel($('camSel'));
+  camPanel($('camSel')); soundPanel($('sndSel'));
 }
 const goLandscape = () => {
   if (!matchMedia('(pointer:coarse)').matches) return;
@@ -3622,7 +4011,7 @@ $('bHelp2').addEventListener('click', () => { helpReturn = 'pause'; showScreen('
 $('bHelpClose').addEventListener('click', () => showScreen(helpReturn));
 function togglePause() {
   if (!running) return;
-  camPanel($('camPause'));
+  camPanel($('camPause')); soundPanel($('sndPause'));
   if (matchOpts && matchOpts.online) { const on = !$('pause').classList.contains('on'); showScreen(on ? 'pause' : null); $('bRestart').hidden = true; return; }   // online: the match keeps going
   $('bRestart').hidden = false;
   paused = !paused;
@@ -3631,7 +4020,7 @@ function togglePause() {
 $('bPause').addEventListener('click', togglePause);
 $('bResume').addEventListener('click', togglePause);
 $('bRestart').addEventListener('click', () => startMatch(matchOpts));
-const toMenu = () => { if (matchOpts && matchOpts.online) netLeave(); running = false; paused = false; $('hud').classList.remove('on'); meshes.forEach((m) => scene.remove(m)); meshes = []; game = null; renderWallet(); showScreen('title'); };
+const toMenu = () => { if (TUT.on) tutEnd(); if (matchOpts && matchOpts.online) netLeave(); running = false; paused = false; $('hud').classList.remove('on'); meshes.forEach((m) => scene.remove(m)); meshes = []; game = null; renderWallet(); showScreen('title'); };
 $('bQuit').addEventListener('click', toMenu);
 $('bMenu').addEventListener('click', toMenu);
 $('bAgain').addEventListener('click', () => { if (matchOpts && matchOpts.online) { if (NET.role === 'host') netStart(); return; } startMatch(matchOpts.keys ? vsOpts() : matchOpts); });
@@ -3639,7 +4028,9 @@ $('bNext').addEventListener('click', () => { const st = matchOpts.stage + 1, inf
 $('bMap').addEventListener('click', () => { running = false; $('hud').classList.remove('on'); meshes.forEach((m) => scene.remove(m)); meshes = []; game = null; campChapter = Math.min(10, Math.ceil((save.campaign.cleared + 1) / 10)); renderCampaign(); showScreen('campaign'); });
 $('bChange').addEventListener('click', () => { $('hud').classList.remove('on'); renderSelect(); showScreen('select'); });
 const muteLabel = () => ($('bMute').textContent = 'Sound: ' + (save.muted ? 'off' : 'on'));
-$('bMute').addEventListener('click', () => { save.muted = !save.muted; persist(); muteLabel(); });
+$('bMute').addEventListener('click', () => { save.muted = !save.muted; persist(); muteLabel(); setVolumes(); if (save.muted) { music.stop(); if (window.speechSynthesis) speechSynthesis.cancel(); } else { audio(); music.play('menu'); } });
+// start the menu music on the first tap anywhere (browsers only allow sound after a tap)
+document.addEventListener('pointerdown', () => { if (!running && !save.muted && !MUS.id) music.play('menu'); }, { once: false, passive: true });
 muteLabel();
 document.addEventListener('visibilitychange', () => { if (document.hidden && running && !paused && !(matchOpts && matchOpts.online)) togglePause(); });
 
