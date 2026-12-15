@@ -478,7 +478,7 @@ body.swipe-mode #joyZone{z-index:2}
     <ul><li><b>Drive</b> fast and deep · <b>Dink</b> soft into the kitchen · <b>Drop</b> soft from the back</li><li><b>Lob</b> high over a net player · <b>Smash</b> a high ball (above shoulder)</li></ul></div>
   <div><b>Rules:</b> serve underhand diagonally past the kitchen. The serve and the return must each bounce before anyone volleys. No volleys while standing in the kitchen. Only the server scores; games go to 11, win by 2.</div>
   <div><b>One HIT button:</b> tap for a smart shot (drive, dink, drop or smash, picked for the moment). Hold to charge power and release to blast it; the longer the hold, the harder and riskier. While holding, drag up for a lob, down for a soft dink or drop, or left/right to add sidespin so the ball curves that way. A gauge shows your power and spin, and a line on the court previews the shot.</div>
-  <div><b>Skills:</b> every player has 3 unique skills, MOBA style. Energy fills as you win rallies (+10) and hit PERFECTs (+5). They cost 20 / 35 / 60 Energy.</div>
+  <div><b>Skills:</b> every player has 3 unique skills, MOBA style. Tap a skill as the ball comes: your player rushes to the ball and hits a skill shot that always lands in (on your serve, it serves). Energy fills as you win rallies (+10) and hit PERFECTs (+5). They cost 20 / 35 / 60 Energy.</div>
   <div class="row"><button class="btn" id="bHelpClose">Got it</button></div>
 </div></section>
 
@@ -1110,10 +1110,11 @@ const PL = (() => {
     }
     shotFlag(p, f, type) { return p.mods.some((m) => m.flag === f && this.okFilter(m, type)); }
 
-    reach(p) { return (2.4 + this.eff(p, 'reflex', 'any') * 0.017) * (this.hasFlag(p, 'bigreach') ? 1.5 : 1) * (this.hasFlag(p, 'longArms') ? 1.3 : 1) * (this.hasFlag(p, 'netRush') && Math.abs(p.z) < 11 ? 1.25 : 1); }
+    reach(p) { return (2.4 + this.eff(p, 'reflex', 'any') * 0.017) * (p.queued && p.queued.skill ? 1.8 : 1) * (this.hasFlag(p, 'bigreach') ? 1.5 : 1) * (this.hasFlag(p, 'longArms') ? 1.3 : 1) * (this.hasFlag(p, 'netRush') && Math.abs(p.z) < 11 ? 1.25 : 1); }
     speed(p) {
       let s = 8 + this.eff(p, 'speed') * 0.08;
       if (p.burst > 0) s *= p.burstMul || 1.9;
+      else if (p.queued && p.queued.skill) s *= 1.6;   // a skill shot rushes to the ball
       s *= 0.8 + 0.2 * (p.stamina / 100); // tired legs are slower
       return s;
     }
@@ -1171,6 +1172,13 @@ const PL = (() => {
         if (def.resetCD) { p.ready.s1 = Math.min(p.ready.s1, this.time); p.ready.s2 = Math.min(p.ready.s2, this.time); }
         if (def.cdr) for (const k of ['s1', 's2', 's3']) if (k !== id) p.ready[k] = Math.max(this.time, p.ready[k] - def.cdr);
         this.emit({ type: 'skill', who: i, name: def.name, slot: id, fx: def.fx, key: p.key });
+        // MOBA-style: a skill button is also a swing. Your player goes for the next ball and hits it as a skill shot.
+        if (p.ctrl !== 'ai') {
+          p.skillShotUntil = this.time + 3;
+          if (this.state === 'serve' && this.serverIdx === i) this.serve(i, 'drive', null, null, 0.4);
+          else if (this.state === 'rally') this.queueShot(i, 'auto', null, null, 0.35, 0);
+          if (p.queued) { p.queued.until = this.time + 3; p.queued.skill = true; }
+        }
         return true;
       }
       const c = COMMON[id];
@@ -1232,12 +1240,13 @@ const PL = (() => {
       const boom = this.shotFlag(p, 'serveBoom', 'serve');
       if (boom) { T *= 0.8; depth = Math.min(depth, 19.5); }
       if (power) T *= 1 - 0.18 * power;
-      const skillServe = boom || this.shotFlag(p, 'spinServe', 'serve');
+      const realSpin = this.shotFlag(p, 'spinServe', 'serve');
+      const skillServe = boom || realSpin || (p.skillShotUntil || 0) > this.time;
       let quality = p.ctrl === 'ai' ? pick(this.diff.quality) : (p.focus ? 'perfect' : pick({ perfect: 0.35, good: 0.5, poor: 0.15 }));
       if (skillServe && quality === 'poor') quality = 'good';
       const qm = { perfect: 0.45, good: 1, poor: 1.9 }[quality];
       const sig = 1.1 * qm * (1.6 - this.rating(p, 'serve', 'serve') / 100);
-      const spinS = skillServe && !boom;
+      const spinS = realSpin && !boom;
       if (!skillServe) { tx += gauss() * sig; depth += gauss() * sig; }
       else { tx = half * clamp(Math.abs(tx), 1.6, 8.4); depth = clamp(depth, KITCHEN + 1.6, HALF_L - 1.4); }
       let tz = -p.side * depth;
@@ -1254,6 +1263,7 @@ const PL = (() => {
       p.swing = 0.3; p.focus = false; p.stat.hits++;
       if (quality === 'perfect') p.stat.perfect++;
       this.consumeShotMods(p, type === 'drive' ? 'drive' : 'serve');
+      p.skillShotUntil = 0;
       this.emit({ type: 'hit', who: i, shot: 'serve', quality, skill: boom ? { slot: 's1', fx: 'quake', name: p.char.skills.s1.name, flag: 'serveBoom' } : spinS ? this.slotInfo(p, 'spinServe') : null, tx, tz });
       this.aiOnBallHit();
     }
@@ -1274,7 +1284,7 @@ const PL = (() => {
     hit(i, type, aimX, quality, target, power = 0, spin = 0) {
       const p = this.players[i], opp = this.oppOf(p), b = this.ball, r = this.rally;
       // any shot hit while one of your 3 skills is active is a SKILL SHOT: it always makes contact and always lands in
-      const skillActive = (t) => p.mods.some((m) => m.slot && (m.shots ? (t ? this.okFilter(m, t) : true) : m.until > this.time));
+      const skillActive = (t) => (p.skillShotUntil || 0) > this.time || p.mods.some((m) => m.slot && (m.shots ? (t ? this.okFilter(m, t) : true) : m.until > this.time));
       if (quality === 'miss' && skillActive()) quality = 'good';
       if (quality === 'miss') {
         if (Math.random() < 0.55) { // whiff: no contact, ball carries on
@@ -1396,6 +1406,7 @@ const PL = (() => {
       p.focus = false;
       if (quality === 'perfect') p.energy = Math.min(100, p.energy + (this.hasFlag(p, 'charge') ? 10 : 5));
       this.consumeShotMods(p, type);
+      p.skillShotUntil = 0;
       this.emit({ type: 'hit', who: i, shot: type, quality, volley, skill: skillInfo, skilled, tx, tz, power, spin, speedUp, erne: F('erne'), isReturn, resetting });
       this.aiOnBallHit();
     }
@@ -1664,7 +1675,7 @@ const PL = (() => {
         else {
           const inp = input && input.per ? input.per[p.idx] : input;
           const mx = inp ? inp.mx || 0 : 0, mz = inp ? inp.mz || 0 : 0;
-          const am = inp && inp.am != null ? inp.am : this.autoMove;
+          const am = (inp && inp.am != null ? inp.am : this.autoMove) || (p.queued && p.queued.skill);
           if (am && Math.abs(mx) + Math.abs(mz) < 0.1) this.autoRun(p, dt);
           else this.applyMove(p, mx, mz, dt);
           if (!p.queued && this.state === 'rally' && this.hasFlag(p, 'autohit') && this.canReach(p)) {
@@ -1676,7 +1687,7 @@ const PL = (() => {
             }
           }
           if (p.queued && this.state === 'rally') {
-            const mustBounce = this.rally.sinceHit === 0 && (this.rally.shotCount <= 2 || (this.autoMove && Math.abs(p.z) < KITCHEN));
+            const mustBounce = this.rally.sinceHit === 0 && (this.rally.shotCount <= 2 || ((this.autoMove || p.queued.skill) && Math.abs(p.z) < KITCHEN + 0.3));
             if (mustBounce && Math.sign(this.ball.z) === p.side) p.queued.until = Math.max(p.queued.until, this.time + 0.05);
             if (this.time > p.queued.until) p.queued = null;
             else if (!mustBounce && this.canReach(p)) {
@@ -1688,7 +1699,7 @@ const PL = (() => {
               q.lastD = Math.min(q.lastD, d);
               if (sweet) {
                 p.queued = null;
-                const base = timed ? this.rateSwipe(p, this.time - q.at) : this.ratePlayerHit(p);
+                const base = q.skill ? 'perfect' : timed ? this.rateSwipe(p, this.time - q.at) : this.ratePlayerHit(p);
                 this.hit(p.idx, q.type, q.aimX, this.pressureQuality(p, base), q.target, q.power || 0, q.spin || 0);
               }
             }
@@ -3798,7 +3809,7 @@ const TUT_STEPS = [
   { t: 'Power shot: press and HOLD HIT to charge, then let go. The ring around the button shows the power.', ok: (e) => e.type === 'hit' && e.who === me && (e.power || 0) > 0.35 },
   { t: 'Soft and high shots: while holding HIT, drag DOWN for a soft dink, or drag UP for a lob over their head.', ok: (e) => e.type === 'hit' && e.who === me && ['dink', 'drop', 'lob'].includes(e.shot) && e.shot !== 'serve' },
   { t: 'Spin: while holding HIT, drag LEFT or RIGHT. The ball curves that way and is hard to read.', ok: (e) => e.type === 'hit' && e.who === me && Math.abs(e.spin || 0) > 0.2 },
-  { t: 'Skills: every player has 3 unique skills. Your energy is full, so tap a glowing skill button. Skill shots always land in!', enter: () => { game.players[me].energy = 100; }, ok: (e) => e.type === 'skill' && e.who === me },
+  { t: 'Skills: every player has 3 unique skills. Tap a glowing skill button when the ball comes: your player rushes in and hits a skill shot that always lands in!', enter: () => { game.players[me].energy = 100; }, ok: (e) => e.type === 'skill' && e.who === me },
   { t: 'Kitchen rule: the zone next to the net is the kitchen. You may not volley (hit before the bounce) while standing in it. Play out this rally to finish!', enter: () => { TUT.n = 0; }, ok: (e) => e.type === 'point' || (e.type === 'hit' && e.who === me && ++TUT.n >= 3) },
 ];
 function tutShow() {
